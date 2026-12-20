@@ -10,6 +10,9 @@ on:
       - research_report.py
       - research/**
       - tests/**
+      - docs/index.html
+      - docs/app.js
+      - docs/style.css
       - .github/workflows/research.yml
 permissions:
   contents: write
