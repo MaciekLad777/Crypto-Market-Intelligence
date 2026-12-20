@@ -7,3 +7,5 @@ EUR,4.447,2026-12-18,NBP,fx,2026-12-20T00:55:43.318722+00:00,https://api.nbp.pl/
 USD,4.1458,2026-12-18,NBP,fx,2026-12-20T00:55:43.379560+00:00,https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json,2026-12-20T00:55:40+00:00,2026-12-20T00:55:43.508289+00:00
 EUR,4.447,2026-12-18,NBP,fx,2026-12-20T00:58:09.989941+00:00,https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json,2026-12-20T00:58:07+00:00,2026-12-20T00:58:10.106207+00:00
 USD,4.1458,2026-12-18,NBP,fx,2026-12-20T00:58:10.077285+00:00,https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json,2026-12-20T00:58:07+00:00,2026-12-20T00:58:10.423501+00:00
+EUR,4.447,2026-12-18,NBP,fx,2026-12-20T01:03:26.194888+00:00,https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json,2026-12-20T01:03:24+00:00,2026-12-20T01:03:26.677201+00:00
+USD,4.1458,2026-12-18,NBP,fx,2026-12-20T01:03:26.195995+00:00,https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json,2026-12-20T01:03:24+00:00,2026-12-20T01:03:26.672046+00:00
