@@ -1,0 +1,50 @@
+table Correlation
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: asset
+
+	column paired_asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: paired_asset
+
+	column as_of
+		dataType: string
+		summarizeBy: none
+		sourceColumn: as_of
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column coefficient
+		dataType: double
+		summarizeBy: none
+		sourceColumn: coefficient
+		formatString: #,0.0000
+
+	column sample_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sample_days
+
+	partition Correlation = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Select(Raw[latest][observations], each _[kind] = "correlation"),
+				Data = Table.FromRecords(Records, {"provider", "asset", "paired_asset", "as_of", "source", "coefficient", "sample_days"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"paired_asset", type text}, {"as_of", type text}, {"source", type text}, {"coefficient", type number}, {"sample_days", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

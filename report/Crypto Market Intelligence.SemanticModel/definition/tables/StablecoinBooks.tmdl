@@ -1,0 +1,73 @@
+table StablecoinBooks
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: asset
+
+	column quote
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quote
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column observed_at
+		dataType: string
+		summarizeBy: none
+		sourceColumn: observed_at
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column input_eur
+		dataType: double
+		summarizeBy: none
+		sourceColumn: input_eur
+		formatString: #,0.0000
+
+	column roundtrip_spread_cost_pln
+		dataType: double
+		summarizeBy: none
+		sourceColumn: roundtrip_spread_cost_pln
+		formatString: #,0.0000
+
+	column roundtrip_spread_bps
+		dataType: double
+		summarizeBy: none
+		sourceColumn: roundtrip_spread_bps
+		formatString: #,0.0000
+
+	column modeled_net_eur
+		dataType: double
+		summarizeBy: none
+		sourceColumn: modeled_net_eur
+		formatString: #,0.0000
+
+	column input_pln
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: input_pln
+
+	partition StablecoinBooks = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Select(Raw[latest][observations], each _[kind] = "stablecoin_book"),
+				Data = Table.FromRecords(Records, {"provider", "asset", "quote", "status", "observed_at", "source", "input_eur", "roundtrip_spread_cost_pln", "roundtrip_spread_bps", "modeled_net_eur", "input_pln"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"quote", type text}, {"status", type text}, {"observed_at", type text}, {"source", type text}, {"input_eur", type number}, {"roundtrip_spread_cost_pln", type number}, {"roundtrip_spread_bps", type number}, {"modeled_net_eur", type number}, {"input_pln", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

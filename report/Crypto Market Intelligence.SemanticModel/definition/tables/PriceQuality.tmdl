@@ -1,0 +1,61 @@
+table PriceQuality
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: asset
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column observed_at
+		dataType: string
+		summarizeBy: none
+		sourceColumn: observed_at
+
+	column price_time
+		dataType: string
+		summarizeBy: none
+		sourceColumn: price_time
+
+	column timestamp_kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: timestamp_kind
+
+	column deviation_bps
+		dataType: double
+		summarizeBy: none
+		sourceColumn: deviation_bps
+		formatString: #,0.0000
+
+	column age_seconds
+		dataType: double
+		summarizeBy: none
+		sourceColumn: age_seconds
+		formatString: #,0.0000
+
+	column comparable_sources
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: comparable_sources
+
+	partition PriceQuality = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Combine(List.Transform(Raw[history], each _[price_quality])),
+				Data = Table.FromRecords(Records, {"provider", "asset", "source", "observed_at", "price_time", "timestamp_kind", "deviation_bps", "age_seconds", "comparable_sources"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"source", type text}, {"observed_at", type text}, {"price_time", type text}, {"timestamp_kind", type text}, {"deviation_bps", type number}, {"age_seconds", type number}, {"comparable_sources", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

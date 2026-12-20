@@ -1,0 +1,66 @@
+table Costs
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: stage
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column checked
+		dataType: string
+		summarizeBy: none
+		sourceColumn: checked
+
+	column observed_at
+		dataType: string
+		summarizeBy: none
+		sourceColumn: observed_at
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column scope
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scope
+
+	column documented_fee_pln
+		dataType: double
+		summarizeBy: none
+		sourceColumn: documented_fee_pln
+		formatString: #,0.0000
+
+	column fee_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: fee_pct
+		formatString: #,0.0000
+
+	column input_pln
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: input_pln
+
+	partition Costs = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = Raw[latest][fee_scenarios],
+				Data = Table.FromRecords(Records, {"provider", "stage", "status", "checked", "observed_at", "source", "scope", "documented_fee_pln", "fee_pct", "input_pln"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"stage", type text}, {"status", type text}, {"checked", type text}, {"observed_at", type text}, {"source", type text}, {"scope", type text}, {"documented_fee_pln", type number}, {"fee_pct", type number}, {"input_pln", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

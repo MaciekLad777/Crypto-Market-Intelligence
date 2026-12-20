@@ -1,0 +1,9 @@
+currency,pln_per_unit,effective_date,provider,kind,observed_at,source,run,received_at
+EUR,4.447,2026-12-18,NBP,fx,2026-12-20T00:44:25.300418+00:00,https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json,2026-12-20T00:44:22+00:00,
+USD,4.1458,2026-12-18,NBP,fx,2026-12-20T00:44:25.332331+00:00,https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json,2026-12-20T00:44:22+00:00,
+EUR,4.447,2026-12-18,NBP,fx,2026-12-20T00:48:02.642954+00:00,https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json,2026-12-20T00:48:01+00:00,
+USD,4.1458,2026-12-18,NBP,fx,2026-12-20T00:48:02.718762+00:00,https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json,2026-12-20T00:48:01+00:00,
+EUR,4.447,2026-12-18,NBP,fx,2026-12-20T00:55:43.318722+00:00,https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json,2026-12-20T00:55:40+00:00,2026-12-20T00:55:43.460370+00:00
+USD,4.1458,2026-12-18,NBP,fx,2026-12-20T00:55:43.379560+00:00,https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json,2026-12-20T00:55:40+00:00,2026-12-20T00:55:43.508289+00:00
+EUR,4.447,2026-12-18,NBP,fx,2026-12-20T00:58:09.989941+00:00,https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json,2026-12-20T00:58:07+00:00,2026-12-20T00:58:10.106207+00:00
+USD,4.1458,2026-12-18,NBP,fx,2026-12-20T00:58:10.077285+00:00,https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json,2026-12-20T00:58:07+00:00,2026-12-20T00:58:10.423501+00:00

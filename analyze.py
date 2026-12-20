@@ -1,0 +1,50 @@
+"""Build a portable SQL analysis layer and export reproducible CSV research tables."""
+import csv
+import json
+import sqlite3
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SQL = ROOT / 'research' / 'queries.sql'
+
+
+def build():
+    payload = json.loads((ROOT/'docs/data.json').read_text(encoding='utf-8'))
+    history = json.loads((ROOT/'data/history.json').read_text(encoding='utf-8'))
+    exports = ROOT/'docs'/'exports'; exports.mkdir(exist_ok=True)
+    db_file = ROOT/'data'/'research.sqlite3'
+    temporary = db_file.with_suffix('.tmp')
+    if temporary.exists():
+        temporary.unlink()
+    con = sqlite3.connect(temporary)
+    schema = {
+        'providers':payload['providers'],
+        'registry':payload['latest']['registry'],
+        'fee_scenarios':payload['latest']['fee_scenarios'],
+        'checks':[r for h in history for r in h['checks']],
+        'price_quality':[dict(r,run=h['run']) for h in history for r in h['price_quality']],
+    }
+    for kind in sorted({x['kind'] for h in history for x in h['observations']}):
+        schema[kind]=[r for h in history for r in h['observations'] if r['kind']==kind]
+    for name,rows in schema.items():
+        if not rows:
+            continue
+        columns = list(dict.fromkeys(k for row in rows for k in row))
+        definitions = []
+        for col in columns:
+            values = [r[col] for r in rows if r.get(col) is not None]
+            dtype = 'REAL' if any(isinstance(v,float) for v in values) else 'INTEGER' if values and all(isinstance(v,(bool,int)) for v in values) else 'TEXT'
+            definitions.append(f'"{col}" {dtype}')
+        con.execute(f'CREATE TABLE "{name}" ({", ".join(definitions)})')
+        con.executemany(f'INSERT INTO "{name}" VALUES ({", ".join("?" for _ in columns)})', [[r.get(c) for c in columns] for r in rows])
+        with (exports/f'{name}.csv').open('w',newline='',encoding='utf-8') as file:
+            writer=csv.DictWriter(file,fieldnames=columns);writer.writeheader();writer.writerows(rows)
+    con.executescript(SQL.read_text(encoding='utf-8'))
+    summary = con.execute('SELECT provider, requests, passed, pass_rate FROM api_source_summary ORDER BY provider').fetchall()
+    assert sum(x[1] for x in summary)==len(schema['checks'])
+    con.commit();con.close();temporary.replace(db_file)
+    print(f'Created {len(schema)} relational datasets and public CSV exports.')
+
+
+if __name__=='__main__':
+    build()

@@ -1,0 +1,53 @@
+table Funding
+
+	measure 'Mean settled funding' = AVERAGE(Funding[settled_funding_rate])
+		formatString: 0.0000%
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: asset
+
+	column instrument
+		dataType: string
+		summarizeBy: none
+		sourceColumn: instrument
+
+	column quote
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quote
+
+	column settlement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: settlement
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column settled_funding_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: settled_funding_rate
+		formatString: 0.00%
+
+	partition Funding = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Select(Raw[latest][observations], each _[kind] = "settled_funding"),
+				Data = Table.FromRecords(Records, {"provider", "asset", "instrument", "quote", "settlement", "source", "settled_funding_rate"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"instrument", type text}, {"quote", type text}, {"settlement", type text}, {"source", type text}, {"settled_funding_rate", type number}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

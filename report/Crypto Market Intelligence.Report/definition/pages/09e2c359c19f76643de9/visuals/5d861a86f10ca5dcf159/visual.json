@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5d861a86f10ca5dcf159",
+  "position": {
+    "x": 32,
+    "y": 82,
+    "width": 1150,
+    "height": 55,
+    "z": 0,
+    "tabOrder": 852
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Documented capabilities and ESMA operator register entries.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#15394A",
+                      "fontWeight": "normal",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

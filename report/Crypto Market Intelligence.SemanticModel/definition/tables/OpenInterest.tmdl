@@ -1,0 +1,67 @@
+table OpenInterest
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: asset
+
+	column instrument
+		dataType: string
+		summarizeBy: none
+		sourceColumn: instrument
+
+	column quote
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quote
+
+	column native_unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: native_unit
+
+	column snapshot_time
+		dataType: string
+		summarizeBy: none
+		sourceColumn: snapshot_time
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column open_interest_native
+		dataType: double
+		summarizeBy: none
+		sourceColumn: open_interest_native
+		formatString: #,0.0000
+
+	column open_interest_usd
+		dataType: double
+		summarizeBy: none
+		sourceColumn: open_interest_usd
+		formatString: #,0.0000
+
+	column base_open_interest
+		dataType: double
+		summarizeBy: none
+		sourceColumn: base_open_interest
+		formatString: #,0.0000
+
+	partition OpenInterest = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Select(Raw[latest][observations], each _[kind] = "open_interest"),
+				Data = Table.FromRecords(Records, {"provider", "asset", "instrument", "quote", "native_unit", "snapshot_time", "source", "open_interest_native", "open_interest_usd", "base_open_interest"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"instrument", type text}, {"quote", type text}, {"native_unit", type text}, {"snapshot_time", type text}, {"source", type text}, {"open_interest_native", type number}, {"open_interest_usd", type number}, {"base_open_interest", type number}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

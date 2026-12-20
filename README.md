@@ -2,7 +2,7 @@
 
 Independent research portfolio by Maciek Ładno. An evidence-backed comparison of cryptocurrency services, data quality, market liquidity, settled funding and public blockchain activity. The product is descriptive research. It does not generate forecasts, trading signals or orders.
 
-**[Interactive public report](https://macieklad777.github.io/Crypto-Market-Intelligence/)** · [Research evidence](research/) · [Scheduled collection](.github/workflows/research.yml)
+**[Interactive public report](https://macieklad777.github.io/Crypto-Market-Intelligence/)** · [Full research report](https://macieklad777.github.io/Crypto-Market-Intelligence/research-report.pdf) · [Executive brief](https://macieklad777.github.io/Crypto-Market-Intelligence/executive-brief.pdf) · [Research evidence](research/) · [Scheduled collection](.github/workflows/research.yml)
 
 ## Architecture
 
@@ -11,10 +11,10 @@ GitHub-hosted Actions runs four times daily (00:21, 06:21, 12:21, 18:21 UTC), va
 ## Research modules
 
 * Regional landscape: 14 providers and wallet products, official documentation, selected legal operators and ESMA register matches for Poland, Germany and Czechia.
-* Costs: public schedule components for standard amounts (100, 1,000, 5,000 PLN, translated using NBP's dated EUR reference). An account/order preview is needed for complete end-to-end corridors; no prices or fees are invented. The dashboard marks component estimates separately from unavailable quotes.
+* Costs: public schedule components for standard amounts (100, 1,000, 5,000 PLN, translated using NBP's dated EUR reference) and same-snapshot USDC/EUR order-book buy/sell cost estimates. An account/order preview is needed for complete end-to-end corridors; no prices or fees are invented. The dashboard marks component estimates separately from unavailable quotes.
 * API quality: observed HTTP results, latency, response hashes, asset coverage, source timestamp age and deviation versus the median of available aggregate sources. The median is a descriptive reference and is not ground truth. Provider-specific timestamp differences are explicit. Raw market API responses and aggregator prices are not redistributed.
 * Spot markets: calculated spread, finite-depth book liquidity, hypothetical purchase slippage and historical daily return/risk metrics. USD and USDT quote books are distinct. A truncated book provides only a lower bound for depth.
-* Perpetual markets: historical settled funding rates from OKX and Hyperliquid. No future rates are included.
+* Perpetual markets: historical settled funding rates from OKX and Hyperliquid and USD-normalized open-interest snapshots. No future rates are included.
 * Blockchain: finalized Ethereum USDC event window, transfer count, token volume and address count, plus a traceable transaction. Address counts are not user counts. DeFi protocol change metrics from DefiLlama.
 
 Initial evidence from the original three-provider study on 14 November 2026 is preserved in `research/`. Each current request is read-only, including Ethereum JSON-RPC and the Hyperliquid info endpoint. No private accounts, client information or transactions are used.
@@ -26,10 +26,15 @@ Python 3.11+ with standard library only:
 ```sh
 python -m unittest discover -s tests -v
 python collect.py
+python analyze.py
+python -m pip install reportlab==4.4.0
+python research_report.py
 python -m http.server 8000 --directory docs
 ```
 
 The observation archive retains the latest 120 runs and Git retains prior versions. Every scheduled job is serialized. Source access and regional product availability may change. The report displays the original research dates alongside automated collection dates. Product-level and jurisdiction-specific legal status must be checked against the responsible authority and product agreement.
+
+`analyze.py` generates versioned SQLite and CSV datasets and reproducible research views (`research/queries.sql`). `research_report.py` renders the dated eleven-page research report and two-page executive brief automatically. The Power BI project in `report/` connects to the same public JSON feed; `build_powerbi.py` regenerates its eight-page PBIP/PBIR/TMDL source. The cloud-hosted web report operates independently of Power BI Desktop or Service.
 
 ## Source use
 

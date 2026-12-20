@@ -46,6 +46,7 @@ def get_json(provider, kind, url, parse, body=None):
         with urllib.request.urlopen(req, timeout=22) as response:
             raw = response.read(12_000_000)
             meta['http'] = response.status
+        meta['received_at'] = datetime.now(timezone.utc).isoformat()
         meta['sha256'] = hashlib.sha256(raw).hexdigest()
         data = parse(json.loads(raw))
         if not data:
@@ -137,6 +138,45 @@ def book_parser(venue, asset, quote, data):
     return [dict(asset=asset, quote=quote, snapshot_time=stamp, **book_metrics(book['bids'], book['asks']))]
 
 
+def corridor_book(venue, data):
+    if venue=='Kraken':
+        if data['error']:
+            raise ValueError(str(data['error']))
+        data=next(iter(data['result'].values()))
+    elif venue=='OKX':
+        if data['code']!='0':
+            raise ValueError(data.get('msg','Provider error'))
+        data=data['data'][0]
+    book_metrics(data['bids'],data['asks'])
+    return [dict(bids=data['bids'],asks=data['asks'])]
+
+
+def corridor_costs(books, fx):
+    conversion=next((x['pln_per_unit'] for x in fx if x['currency']=='EUR'),None)
+    if not conversion:return []
+    out=[]
+    for book in books:
+        bids=sorted([(finite(x[0]),finite(x[1])) for x in book['bids']],reverse=True)
+        asks=sorted([(finite(x[0]),finite(x[1])) for x in book['asks']])
+        for pln in (100,1000,5000):
+            amount=pln/conversion;remaining=amount;units=0.0
+            for price,size in asks:
+                spend=min(remaining,price*size);units+=spend/price;remaining-=spend
+                if remaining<1e-8:break
+            to_sell=units; proceeds=0.0
+            for price,size in bids:
+                sold=min(to_sell,size);proceeds+=sold*price;to_sell-=sold
+                if to_sell<1e-8:break
+            complete=remaining<1e-8 and to_sell<1e-8
+            out.append(dict(kind='stablecoin_book',provider=book['provider'],observed_at=book['observed_at'],run=RUN,
+                            asset='USDC',quote='EUR',input_pln=pln,input_eur=amount,
+                            roundtrip_spread_cost_pln=(amount-proceeds)*conversion if complete else None,
+                            roundtrip_spread_bps=(1-proceeds/amount)*10000 if complete else None,
+                            modeled_net_eur=proceeds if complete else None,status='book estimate' if complete else 'insufficient sampled depth',
+                            source=book['source'],scope='Same-snapshot hypothetical buy and sell; trading, blockchain withdrawal, FX and bank charges excluded.'))
+    return out
+
+
 def historical_metrics(candles):
     candles = sorted(candles)
     days = [(d, finite(p)) for d,p in candles if d < NOW.date().isoformat() and finite(p) > 0]
@@ -165,7 +205,12 @@ def kraken_history(asset, data):
         raise ValueError(str(data['error']))
     candles = next(v for k,v in data['result'].items() if k != 'last')
     days = [(iso_epoch(x[0])[:10], x[4]) for x in candles]
-    return [dict(asset=asset, quote='USD', **historical_metrics(days))]
+    completed = [(iso_epoch(x[0])[:10], finite(x[4]), finite(x[6])) for x in candles if iso_epoch(x[0])[:10] < NOW.date().isoformat()]
+    completed.sort()
+    sample = completed[-31:]
+    returns = {b[0]:math.log(b[1]/a[1]) for a,b in zip(sample,sample[1:])}
+    volume_ratio = sample[-1][2]/statistics.median(x[2] for x in sample[:-1]) if statistics.median(x[2] for x in sample[:-1]) else None
+    return [dict(asset=asset, quote='USD', volume_vs_30d_median=volume_ratio, returns_series=returns, **historical_metrics(days))]
 
 
 def funding_okx(asset, data):
@@ -180,8 +225,30 @@ def funding_hyper(asset, data):
                  settled_funding_rate=finite(x['fundingRate']), quote='USD') for x in data]
 
 
+def open_interest_okx(asset, data):
+    if data['code'] != '0':
+        raise ValueError(data.get('msg','Provider error'))
+    x = data['data'][0]
+    return [dict(asset=asset, instrument=x['instId'], quote='USDT', open_interest_native=finite(x['oi']),
+                 native_unit='contracts', open_interest_usd=finite(x['oiUsd']), base_open_interest=finite(x['oiCcy']),
+                 snapshot_time=iso_epoch(x['ts'],True))]
+
+
+def open_interest_hyper(data):
+    meta, ctx = data
+    result = []
+    for instrument, x in zip(meta['universe'],ctx):
+        if instrument['name'] not in ('BTC','ETH'):
+            continue
+        units = finite(x['openInterest']); price = finite(x['markPx'])
+        result.append(dict(asset=instrument['name'],instrument=instrument['name']+' perpetual',quote='USD',
+                           open_interest_native=units,native_unit='base asset',open_interest_usd=units*price,
+                           base_open_interest=units,snapshot_time=None))
+    return result
+
+
 def defi(data):
-    selected = {'Aave V3', 'Lido', 'Uniswap V3'}
+    selected = {'Aave V3', 'Lido', 'Uniswap V3', 'Uniswap V2', 'Compound V3'}
     return [dict(protocol=x['name'], category=x.get('category'), chain_count=len(x.get('chains', [])),
                  tvl_change_1d=x.get('change_1d'), tvl_change_7d=x.get('change_7d'), tvl_change_1m=x.get('change_1m'),
                  project_url=x.get('url')) for x in data if x['name'] in selected]
@@ -291,7 +358,11 @@ def jobs():
     for asset in ('BTC','ETH'):
         yield ('OKX','settled_funding',f'https://www.okx.com/api/v5/public/funding-rate-history?instId={asset}-USDT-SWAP&limit=10',lambda x,a=asset:funding_okx(a,x))
         yield ('Hyperliquid','settled_funding','https://api.hyperliquid.xyz/info',lambda x,a=asset:funding_hyper(a,x),{'type':'fundingHistory','coin':asset,'startTime':int(NOW.timestamp()*1000)-3*86400000})
+        yield ('OKX','open_interest',f'https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId={asset}-USDT-SWAP',lambda x,a=asset:open_interest_okx(a,x))
+    yield ('Hyperliquid','open_interest','https://api.hyperliquid.xyz/info',open_interest_hyper,{'type':'metaAndAssetCtxs'})
     yield ('DefiLlama','defi','https://api.llama.fi/protocols',defi)
+    for venue,url in [('Kraken','https://api.kraken.com/0/public/Depth?pair=USDCEUR&count=100'),('Bitstamp','https://www.bitstamp.net/api/v2/order_book/usdceur/'),('Coinbase','https://api.exchange.coinbase.com/products/USDC-EUR/book?level=2'),('OKX','https://www.okx.com/api/v5/market/books?instId=USDC-EUR&sz=100')]:
+        yield (venue,'stablecoin_book',url,lambda x,v=venue:corridor_book(v,x))
     yield ('NBP','fx','https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json',nbp)
     yield ('NBP','fx','https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json',nbp)
 
@@ -317,7 +388,7 @@ def price_quality(rows):
             age = None
             if row['price_time']:
                 dt = datetime.fromisoformat(row['price_time'].replace('Z','+00:00'))
-                age = (datetime.fromisoformat(row['observed_at'])-dt).total_seconds()
+                age = (datetime.fromisoformat(row.get('received_at', row['observed_at']))-dt).total_seconds()
             # Only derived comparisons; no raw vendor prices or API payloads are exported.
             results.append({k:row[k] for k in ('provider','asset','observed_at','source','price_time','timestamp_kind')} |
                            dict(deviation_bps=(row['price']/median-1)*10000 if len(prices)>1 else None,
@@ -326,13 +397,24 @@ def price_quality(rows):
 
 
 def main():
-    results = []; checks = []; prices = []
+    results = []; checks = []; prices = []; books=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         for meta, records in pool.map(lambda args:get_json(*args), jobs()):
             checks.append(meta)
             for row in records:
-                row.update(provider=meta['provider'], kind=meta['kind'], observed_at=meta['observed_at'], source=meta['source'], run=RUN)
-                (prices if meta['kind']=='aggregate_price' else results).append(row)
+                row.update(provider=meta['provider'], kind=meta['kind'], observed_at=meta['observed_at'], received_at=meta['received_at'], source=meta['source'], run=RUN)
+                (prices if meta['kind']=='aggregate_price' else books if meta['kind']=='stablecoin_book' else results).append(row)
+    results.extend(corridor_costs(books,[x for x in results if x['kind']=='fx']))
+    historic = [x for x in results if x['kind']=='history']
+    for i, a in enumerate(historic):
+        for b in historic[i+1:]:
+            overlap = sorted(a['returns_series'].keys() & b['returns_series'].keys())
+            if len(overlap)>=20:
+                x = [a['returns_series'][d] for d in overlap]; y = [b['returns_series'][d] for d in overlap]
+                if statistics.stdev(x)>0 and statistics.stdev(y)>0:
+                    results.append(dict(kind='correlation', provider='Kraken', asset=a['asset'], paired_asset=b['asset'], coefficient=statistics.correlation(x,y), sample_days=len(overlap), as_of=overlap[-1], source='https://api.kraken.com/0/public/OHLC', observed_at=RUN, run=RUN))
+    for row in historic:
+        del row['returns_series']
     try:
         results.extend(dict(r, kind='onchain', provider='Ethereum JSON-RPC', observed_at=RUN, run=RUN) for r in chain_data())
     except (ValueError, KeyError, TypeError, OSError, urllib.error.URLError) as error:

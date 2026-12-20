@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4c748aef54e76c4ed2a2",
+  "position": {
+    "x": 702,
+    "y": 642,
+    "width": 1186,
+    "height": 378,
+    "z": 0,
+    "tabOrder": 7122
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "asset"
+                }
+              },
+              "queryRef": "MarketHistory.asset",
+              "nativeQueryRef": "asset",
+              "active": true,
+              "displayName": "asset"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "as_of"
+                }
+              },
+              "queryRef": "MarketHistory.as_of",
+              "nativeQueryRef": "as_of",
+              "active": true,
+              "displayName": "As of"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "return_1d"
+                }
+              },
+              "queryRef": "MarketHistory.return_1d",
+              "nativeQueryRef": "return_1d",
+              "active": true,
+              "displayName": "Return 1d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "return_7d"
+                }
+              },
+              "queryRef": "MarketHistory.return_7d",
+              "nativeQueryRef": "return_7d",
+              "active": true,
+              "displayName": "Return 7d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "return_30d"
+                }
+              },
+              "queryRef": "MarketHistory.return_30d",
+              "nativeQueryRef": "return_30d",
+              "active": true,
+              "displayName": "Return 30d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "annualized_volatility_30d"
+                }
+              },
+              "queryRef": "MarketHistory.annualized_volatility_30d",
+              "nativeQueryRef": "annualized_volatility_30d",
+              "active": true,
+              "displayName": "Annualized volatility 30d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "max_drawdown_30d"
+                }
+              },
+              "queryRef": "MarketHistory.max_drawdown_30d",
+              "nativeQueryRef": "max_drawdown_30d",
+              "active": true,
+              "displayName": "Max drawdown 30d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MarketHistory"
+                    }
+                  },
+                  "Property": "volume_vs_30d_median"
+                }
+              },
+              "queryRef": "MarketHistory.volume_vs_30d_median",
+              "nativeQueryRef": "volume_vs_30d_median",
+              "active": true,
+              "displayName": "Volume vs 30d median"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Completed candle risk and returns'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173749'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

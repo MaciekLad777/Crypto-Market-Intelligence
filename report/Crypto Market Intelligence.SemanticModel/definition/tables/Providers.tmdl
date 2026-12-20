@@ -1,0 +1,57 @@
+table Providers
+
+	measure 'Research services' = COUNTROWS(Providers)
+		formatString: 0
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column operator
+		dataType: string
+		summarizeBy: none
+		sourceColumn: operator
+
+	column scope
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scope
+
+	column capabilities
+		dataType: string
+		summarizeBy: none
+		sourceColumn: capabilities
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column checked
+		dataType: string
+		summarizeBy: none
+		sourceColumn: checked
+
+	column evidence
+		dataType: string
+		summarizeBy: none
+		sourceColumn: evidence
+
+	partition Providers = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = Raw[providers],
+				Data = Table.FromRecords(Records, {"provider", "category", "operator", "scope", "capabilities", "source", "checked", "evidence"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"category", type text}, {"operator", type text}, {"scope", type text}, {"capabilities", type text}, {"source", type text}, {"checked", type text}, {"evidence", type text}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

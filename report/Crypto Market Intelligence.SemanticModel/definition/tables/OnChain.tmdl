@@ -1,0 +1,76 @@
+table OnChain
+
+	column chain
+		dataType: string
+		summarizeBy: none
+		sourceColumn: chain
+
+	column asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: asset
+
+	column end_time
+		dataType: string
+		summarizeBy: none
+		sourceColumn: end_time
+
+	column example_tx
+		dataType: string
+		summarizeBy: none
+		sourceColumn: example_tx
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column evidence_sha256
+		dataType: string
+		summarizeBy: none
+		sourceColumn: evidence_sha256
+
+	column token_volume
+		dataType: double
+		summarizeBy: none
+		sourceColumn: token_volume
+		formatString: #,0.0000
+
+	column top10_transfer_share
+		dataType: double
+		summarizeBy: none
+		sourceColumn: top10_transfer_share
+		formatString: 0.00%
+
+	column start_block
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: start_block
+
+	column end_block
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: end_block
+
+	column transfer_count
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: transfer_count
+
+	column distinct_addresses
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: distinct_addresses
+
+	partition OnChain = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Select(Raw[latest][observations], each _[kind] = "onchain"),
+				Data = Table.FromRecords(Records, {"chain", "asset", "end_time", "example_tx", "source", "evidence_sha256", "token_volume", "top10_transfer_share", "start_block", "end_block", "transfer_count", "distinct_addresses"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"chain", type text}, {"asset", type text}, {"end_time", type text}, {"example_tx", type text}, {"source", type text}, {"evidence_sha256", type text}, {"token_volume", type number}, {"top10_transfer_share", type number}, {"start_block", Int64.Type}, {"end_block", Int64.Type}, {"transfer_count", Int64.Type}, {"distinct_addresses", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

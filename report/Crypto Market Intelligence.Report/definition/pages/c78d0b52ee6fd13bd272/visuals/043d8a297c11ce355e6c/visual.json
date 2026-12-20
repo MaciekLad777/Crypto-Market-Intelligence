@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "043d8a297c11ce355e6c",
+  "position": {
+    "x": 32,
+    "y": 642,
+    "width": 650,
+    "height": 378,
+    "z": 0,
+    "tabOrder": 6452
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Correlation"
+                    }
+                  },
+                  "Property": "asset"
+                }
+              },
+              "queryRef": "Correlation.asset",
+              "nativeQueryRef": "asset",
+              "active": true,
+              "displayName": "asset"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Correlation"
+                    }
+                  },
+                  "Property": "paired_asset"
+                }
+              },
+              "queryRef": "Correlation.paired_asset",
+              "nativeQueryRef": "paired_asset",
+              "active": true,
+              "displayName": "Paired asset"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Correlation"
+                    }
+                  },
+                  "Property": "coefficient"
+                }
+              },
+              "queryRef": "Correlation.coefficient",
+              "nativeQueryRef": "coefficient",
+              "active": true,
+              "displayName": "coefficient"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Correlation"
+                    }
+                  },
+                  "Property": "sample_days"
+                }
+              },
+              "queryRef": "Correlation.sample_days",
+              "nativeQueryRef": "sample_days",
+              "active": true,
+              "displayName": "Sample days"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aligned daily return correlations'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173749'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+table DeFi
+
+	measure 'Seven day TVL change' = AVERAGE(DeFi[tvl_change_7d])
+		formatString: 0.00
+
+	column protocol
+		dataType: string
+		summarizeBy: none
+		sourceColumn: protocol
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column project_url
+		dataType: string
+		summarizeBy: none
+		sourceColumn: project_url
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column tvl_change_1d
+		dataType: double
+		summarizeBy: none
+		sourceColumn: tvl_change_1d
+		formatString: #,0.0000
+
+	column tvl_change_7d
+		dataType: double
+		summarizeBy: none
+		sourceColumn: tvl_change_7d
+		formatString: #,0.0000
+
+	column tvl_change_1m
+		dataType: double
+		summarizeBy: none
+		sourceColumn: tvl_change_1m
+		formatString: #,0.0000
+
+	column chain_count
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: chain_count
+
+	partition DeFi = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Select(Raw[latest][observations], each _[kind] = "defi"),
+				Data = Table.FromRecords(Records, {"protocol", "category", "project_url", "source", "tvl_change_1d", "tvl_change_7d", "tvl_change_1m", "chain_count"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"protocol", type text}, {"category", type text}, {"project_url", type text}, {"source", type text}, {"tvl_change_1d", type number}, {"tvl_change_7d", type number}, {"tvl_change_1m", type number}, {"chain_count", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

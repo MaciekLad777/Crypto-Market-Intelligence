@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ff92aec8fd5ce3cb1d4d",
+  "position": {
+    "x": 32,
+    "y": 160,
+    "width": 1856,
+    "height": 500,
+    "z": 0,
+    "tabOrder": 1632
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "provider"
+                }
+              },
+              "queryRef": "Costs.provider",
+              "nativeQueryRef": "provider",
+              "active": true,
+              "displayName": "provider"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "stage"
+                }
+              },
+              "queryRef": "Costs.stage",
+              "nativeQueryRef": "stage",
+              "active": true,
+              "displayName": "stage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "input_pln"
+                }
+              },
+              "queryRef": "Costs.input_pln",
+              "nativeQueryRef": "input_pln",
+              "active": true,
+              "displayName": "Input pln"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "documented_fee_pln"
+                }
+              },
+              "queryRef": "Costs.documented_fee_pln",
+              "nativeQueryRef": "documented_fee_pln",
+              "active": true,
+              "displayName": "Documented fee pln"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "fee_pct"
+                }
+              },
+              "queryRef": "Costs.fee_pct",
+              "nativeQueryRef": "fee_pct",
+              "active": true,
+              "displayName": "Fee pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "Costs.status",
+              "nativeQueryRef": "status",
+              "active": true,
+              "displayName": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "scope"
+                }
+              },
+              "queryRef": "Costs.scope",
+              "nativeQueryRef": "scope",
+              "active": true,
+              "displayName": "scope"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Costs"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "Costs.source",
+              "nativeQueryRef": "source",
+              "active": true,
+              "displayName": "source"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Documented fee components (PLN equivalent)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173749'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

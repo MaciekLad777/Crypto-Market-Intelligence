@@ -1,0 +1,8 @@
+*.pdf binary
+*.sqlite3 binary
+*.json text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.yml text eol=lf

@@ -1,0 +1,7 @@
+relationship ProviderRegistry
+	fromColumn: Registry.provider
+	toColumn: Providers.provider
+
+relationship ProviderCosts
+	fromColumn: Costs.provider
+	toColumn: Providers.provider

@@ -1,0 +1,86 @@
+table MarketHistory
+
+	measure 'Thirty day return' = AVERAGE(MarketHistory[return_30d])
+		formatString: 0.00%
+
+	measure 'Thirty day volatility' = AVERAGE(MarketHistory[annualized_volatility_30d])
+		formatString: 0.00%
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column asset
+		dataType: string
+		summarizeBy: none
+		sourceColumn: asset
+
+	column quote
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quote
+
+	column as_of
+		dataType: string
+		summarizeBy: none
+		sourceColumn: as_of
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column return_1d
+		dataType: double
+		summarizeBy: none
+		sourceColumn: return_1d
+		formatString: 0.00%
+
+	column return_7d
+		dataType: double
+		summarizeBy: none
+		sourceColumn: return_7d
+		formatString: 0.00%
+
+	column return_30d
+		dataType: double
+		summarizeBy: none
+		sourceColumn: return_30d
+		formatString: 0.00%
+
+	column annualized_volatility_30d
+		dataType: double
+		summarizeBy: none
+		sourceColumn: annualized_volatility_30d
+		formatString: 0.00%
+
+	column max_drawdown_30d
+		dataType: double
+		summarizeBy: none
+		sourceColumn: max_drawdown_30d
+		formatString: 0.00%
+
+	column volume_vs_30d_median
+		dataType: double
+		summarizeBy: none
+		sourceColumn: volume_vs_30d_median
+		formatString: #,0.0000
+
+	column sample_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sample_days
+
+	partition MarketHistory = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Select(Raw[latest][observations], each _[kind] = "history"),
+				Data = Table.FromRecords(Records, {"provider", "asset", "quote", "as_of", "source", "return_1d", "return_7d", "return_30d", "annualized_volatility_30d", "max_drawdown_30d", "volume_vs_30d_median", "sample_days"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"quote", type text}, {"as_of", type text}, {"source", type text}, {"return_1d", type number}, {"return_7d", type number}, {"return_30d", type number}, {"annualized_volatility_30d", type number}, {"max_drawdown_30d", type number}, {"volume_vs_30d_median", type number}, {"sample_days", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

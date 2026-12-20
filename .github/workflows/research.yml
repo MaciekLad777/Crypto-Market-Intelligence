@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - collect.py
+      - analyze.py
+      - research_report.py
       - research/**
       - tests/**
       - .github/workflows/research.yml
@@ -27,13 +29,18 @@ jobs:
           python-version: '3.11'
       - name: Verify calculations
         run: python -m unittest discover -s tests -v
+      - name: Install report renderer
+        run: python -m pip install reportlab==4.4.0
       - name: Collect public research observations
-        run: python collect.py
+        run: |
+          python collect.py
+          python analyze.py
+          python research_report.py
       - name: Commit verified research history
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/history.json docs/data.json
+          git add data/history.json data/research.sqlite3 docs/data.json docs/exports docs/research-report.pdf docs/executive-brief.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Research observations $(date -u +%FT%TZ)"
             git push

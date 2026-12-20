@@ -1,0 +1,242 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1616a7c414a208946efc",
+  "position": {
+    "x": 32,
+    "y": 680,
+    "width": 1856,
+    "height": 340,
+    "z": 0,
+    "tabOrder": 6832
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "provider"
+                }
+              },
+              "queryRef": "StablecoinBooks.provider",
+              "nativeQueryRef": "provider",
+              "active": true,
+              "displayName": "provider"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "asset"
+                }
+              },
+              "queryRef": "StablecoinBooks.asset",
+              "nativeQueryRef": "asset",
+              "active": true,
+              "displayName": "asset"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "quote"
+                }
+              },
+              "queryRef": "StablecoinBooks.quote",
+              "nativeQueryRef": "quote",
+              "active": true,
+              "displayName": "quote"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "input_pln"
+                }
+              },
+              "queryRef": "StablecoinBooks.input_pln",
+              "nativeQueryRef": "input_pln",
+              "active": true,
+              "displayName": "Input pln"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "input_eur"
+                }
+              },
+              "queryRef": "StablecoinBooks.input_eur",
+              "nativeQueryRef": "input_eur",
+              "active": true,
+              "displayName": "Input eur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "modeled_net_eur"
+                }
+              },
+              "queryRef": "StablecoinBooks.modeled_net_eur",
+              "nativeQueryRef": "modeled_net_eur",
+              "active": true,
+              "displayName": "Modeled net eur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "roundtrip_spread_cost_pln"
+                }
+              },
+              "queryRef": "StablecoinBooks.roundtrip_spread_cost_pln",
+              "nativeQueryRef": "roundtrip_spread_cost_pln",
+              "active": true,
+              "displayName": "Roundtrip spread cost pln"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "roundtrip_spread_bps"
+                }
+              },
+              "queryRef": "StablecoinBooks.roundtrip_spread_bps",
+              "nativeQueryRef": "roundtrip_spread_bps",
+              "active": true,
+              "displayName": "Roundtrip spread bps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StablecoinBooks"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "StablecoinBooks.status",
+              "nativeQueryRef": "status",
+              "active": true,
+              "displayName": "status"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observed USDC/EUR book simulation — excludes trading, network and bank fees'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173749'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

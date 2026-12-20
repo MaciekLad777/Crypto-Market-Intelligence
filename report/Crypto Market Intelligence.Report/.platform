@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Crypto Market Intelligence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "70e9016a-2d4d-5c17-a67b-d1280aecabee"
+  }
+}

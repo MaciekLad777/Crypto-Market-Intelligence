@@ -1,0 +1,62 @@
+table Registry
+
+	measure 'Listed operators' = CALCULATE(COUNTROWS(Registry), Registry[status] = "listed")
+		formatString: 0
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column operator
+		dataType: string
+		summarizeBy: none
+		sourceColumn: operator
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column home_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: home_country
+
+	column lei
+		dataType: string
+		summarizeBy: none
+		sourceColumn: lei
+
+	column registration_date
+		dataType: string
+		summarizeBy: none
+		sourceColumn: registration_date
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column observed_at
+		dataType: string
+		summarizeBy: none
+		sourceColumn: observed_at
+
+	partition Registry = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = Raw[latest][registry],
+				Data = Table.FromRecords(Records, {"provider", "operator", "country", "status", "home_country", "lei", "registration_date", "source", "observed_at"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"operator", type text}, {"country", type text}, {"status", type text}, {"home_country", type text}, {"lei", type text}, {"registration_date", type text}, {"source", type text}, {"observed_at", type text}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

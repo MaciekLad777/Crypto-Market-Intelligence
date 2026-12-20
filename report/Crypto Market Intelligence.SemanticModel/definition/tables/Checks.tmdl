@@ -1,0 +1,82 @@
+table Checks
+
+	measure 'Request count' = COUNTROWS(Checks)
+		formatString: 0
+
+	measure 'Passed count' = CALCULATE(COUNTROWS(Checks), Checks[status] = "passed")
+		formatString: 0
+
+	measure 'Pass rate' = DIVIDE([Passed count], [Request count])
+		formatString: 0.0%
+
+	measure 'Median latency ms' = MEDIAN(Checks[elapsed_ms])
+		formatString: 0.0
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kind
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column observed_at
+		dataType: string
+		summarizeBy: none
+		sourceColumn: observed_at
+
+	column run
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column error
+		dataType: string
+		summarizeBy: none
+		sourceColumn: error
+
+	column sha256
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sha256
+
+	column elapsed_ms
+		dataType: double
+		summarizeBy: none
+		sourceColumn: elapsed_ms
+		formatString: #,0.0000
+
+	column http
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: http
+
+	column records
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: records
+
+	partition Checks = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = List.Combine(List.Transform(Raw[history], each _[checks])),
+				Data = Table.FromRecords(Records, {"provider", "kind", "source", "observed_at", "run", "status", "error", "sha256", "elapsed_ms", "http", "records"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"kind", type text}, {"source", type text}, {"observed_at", type text}, {"run", type text}, {"status", type text}, {"error", type text}, {"sha256", type text}, {"elapsed_ms", type number}, {"http", Int64.Type}, {"records", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table
