@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "09e2c359c19f76643de9",
-  "displayName": "Services and regions",
+  "displayName": "Platforms & costs",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F3F6F7'"
+                    "Value": "'#E9EFF5'"
                   }
                 }
               }
