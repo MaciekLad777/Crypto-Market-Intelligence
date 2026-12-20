@@ -36,6 +36,7 @@ if(page==='overview'){
 }else if(page==='services'){
  const cats=['All categories',...new Set(data.providers.map(x=>x.category))];const pr=data.providers.filter(r=>state.category==='All categories'||r.category===state.category);
  body=`<div class="filters">${filter('country','Country',['PL','DE','CZ'],state.country)}${filter('category','Service type',cats,state.category)}</div>`+panel('Service and register matrix',table(['Provider','Category','Operator','Register entry','Documented capabilities','Evidence'],pr.map(x=>{const r=reg.find(y=>y.country===state.country&&y.provider===x.provider);return[esc(x.provider),esc(x.category),esc(x.operator),status(r?.status??'not established'),esc(x.capabilities),link(x.source)+`<br><span class="small">${esc(x.checked)}</span>`]})), 'Register entries support an operator-level check. Current account availability, KYC, local payment methods and individual assets require separate confirmation. Source documentation and register results are distinct.');
+ body+=panel('Documented service features',table(['Provider','Feature','Documented value','Checked','Evidence'],(data.features||[]).filter(f=>pr.some(r=>r.provider===f.provider)).map(f=>[esc(f.provider),esc(f.feature),esc(f.documented_value),esc(f.checked),link(f.source)])),'Each observation is linked to its individual published source. Omitted features remain unverified.');
 }else if(page==='costs'){
  const rows=(l.fee_scenarios||[]).filter(r=>r.input_pln===Number(state.amount));
  const eur=kind('fx').find(x=>x.currency==='EUR');

@@ -300,7 +300,7 @@ def registry(providers):
     for provider in providers:
         matches = [r for r in records if r['ae_lei_name'].strip().casefold() == provider['operator'].casefold()]
         for country in ('PL','DE','CZ'):
-            qualifying = [r for r in matches if not r['ac_authorisationEndDate'].strip() and country in {x.strip() for x in r['ac_serviceCode_cou'].split('|')}]
+            qualifying = [r for r in matches if not r['ac_authorisationEndDate'].strip() and (country==r['ae_homeMemberState'] or country in {x.strip() for x in r['ac_serviceCode_cou'].split('|')})]
             record = qualifying[0] if qualifying else (matches[0] if matches else None)
             output.append(dict(provider=provider['provider'], operator=provider['operator'], country=country,
                                status='listed' if qualifying else 'not established', home_country=record['ae_homeMemberState'] if record else None,
@@ -423,6 +423,7 @@ def main():
         checks.append(dict(provider='Ethereum JSON-RPC', kind='onchain', source='https://ethereum-rpc.publicnode.com', observed_at=RUN, run=RUN, status='passed', records=1))
     research = read_json(ROOT/'research/providers.json', [])
     fees = read_json(ROOT/'research/fees.json', [])
+    features = [dict(provider=r[0],feature=r[1],documented_value=r[2],source=r[3],checked='2026-12-20',status='provider documentation') for r in read_json(ROOT/'research/features.json', [])]
     try:
         reg = registry(research)
     except (ValueError, KeyError, TypeError, OSError, urllib.error.URLError) as error:
@@ -438,7 +439,7 @@ def main():
                  registry=reg, fee_scenarios=fee_scenarios(fees,[r for r in results if r['kind']=='fx']))
     history = [h for h in history if h['run'] != RUN][-119:] + [entry]
     atomic_json(ROOT/'data/history.json', history)
-    atomic_json(ROOT/'docs/data.json', dict(latest=entry, history=[dict(run=h['run'], checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees))
+    atomic_json(ROOT/'docs/data.json', dict(latest=entry, history=[dict(run=h['run'], checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees, features=features))
     print(f'{RUN}: {sum(c["status"]=="passed" for c in checks)}/{len(checks)} checks passed; {len(results)} observations; {len(quality)} aggregate comparisons')
 
 

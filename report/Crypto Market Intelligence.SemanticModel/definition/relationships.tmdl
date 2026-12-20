@@ -5,3 +5,7 @@ relationship ProviderRegistry
 relationship ProviderCosts
 	fromColumn: Costs.provider
 	toColumn: Providers.provider
+
+relationship ProviderFeatures
+	fromColumn: Features.provider
+	toColumn: Providers.provider

@@ -1,0 +1,44 @@
+table Features
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column feature
+		dataType: string
+		summarizeBy: none
+		sourceColumn: feature
+
+	column documented_value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: documented_value
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column checked
+		dataType: string
+		summarizeBy: none
+		sourceColumn: checked
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	partition Features = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = Raw[features],
+				Data = Table.FromRecords(Records, {"provider", "feature", "documented_value", "source", "checked", "status"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"feature", type text}, {"documented_value", type text}, {"source", type text}, {"checked", type text}, {"status", type text}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

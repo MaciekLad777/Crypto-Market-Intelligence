@@ -18,6 +18,7 @@ def fields(text='', number='', integer='', boolean=''):
 
 TABLES = {
     'Providers': ('Raw[providers]', fields('provider category operator scope capabilities source checked evidence')),
+    'Features': ('Raw[features]',fields('provider feature documented_value source checked status')),
     'Registry': ('Raw[latest][registry]', fields('provider operator country status home_country lei registration_date source observed_at')),
     'Costs': ('Raw[latest][fee_scenarios]',fields('provider stage status checked observed_at source scope','documented_fee_pln fee_pct','input_pln')),
     'StablecoinBooks': ('List.Select(Raw[latest][observations], each _[kind] = "stablecoin_book")',fields('provider asset quote status observed_at source','input_eur roundtrip_spread_cost_pln roundtrip_spread_bps modeled_net_eur','input_pln')),
@@ -135,7 +136,7 @@ def build():
         typelist='{'+', '.join('{"'+c+'", '+('type '+mtypes[t] if t!='int64' else 'Int64.Type')+'}' for c,t in cols.items())+'}'
         parts += [f'\tpartition {table} = m','\t\tmode: import','\t\tsource =','\t\t\tlet',f'\t\t\t\tRaw = Json.Document(Web.Contents("{FEED}")),',f'\t\t\t\tRecords = {selection},',f'\t\t\t\tData = Table.FromRecords(Records, {collist}, MissingField.UseNull),',f'\t\t\t\tTyped = Table.TransformColumnTypes(Data, {typelist}, "en-US")','\t\t\tin','\t\t\t\tTyped','','\tannotation PBI_ResultType = Table','']
         write(MODEL/'definition/tables'/f'{table}.tmdl','\n'.join(parts))
-    write(MODEL/'definition/relationships.tmdl','relationship ProviderRegistry\n\tfromColumn: Registry.provider\n\ttoColumn: Providers.provider\n\nrelationship ProviderCosts\n\tfromColumn: Costs.provider\n\ttoColumn: Providers.provider\n')
+    write(MODEL/'definition/relationships.tmdl','relationship ProviderRegistry\n\tfromColumn: Registry.provider\n\ttoColumn: Providers.provider\n\nrelationship ProviderCosts\n\tfromColumn: Costs.provider\n\ttoColumn: Providers.provider\n\nrelationship ProviderFeatures\n\tfromColumn: Features.provider\n\ttoColumn: Providers.provider\n')
     js(REPORT/'definition/version.json',{'$schema':SCHEMA+'item/report/definition/versionMetadata/1.0.0/schema.json','version':'2.0.0'})
     js(REPORT/'definition/report.json',{'$schema':SCHEMA+'item/report/definition/report/3.5.0/schema.json','themeCollection':{'baseTheme':{'name':'CY26SU02','reportVersionAtImport':{'visual':'2.6.0','report':'3.1.0','page':'2.3.0'},'type':'SharedResources'}},'resourcePackages':[{'name':'SharedResources','type':'SharedResources','items':[{'name':'CY26SU02','path':'BaseThemes/CY26SU02.json','type':'BaseTheme'}]}],'settings':{'useEnhancedTooltips':False},'linguisticSchemaSyncVersion':2})
     js(REPORT/'definition/pages/pages.json',{'$schema':SCHEMA+'item/report/definition/pagesMetadata/1.0.0/schema.json','pageOrder':[ident(p) for p,_ in PAGES],'activePageName':ident(PAGES[0][0])})
@@ -151,7 +152,8 @@ def build():
     p=PAGES[1][0]
     slicer(p,'Registry','country',(1550,16,320,100));slicer(p,'Providers','category',(1220,16,310,100))
     grid(p,'Registry',['provider','country','operator','status','home_country','registration_date','source'],(32,160,1856,465),'Regional register results')
-    grid(p,'Providers',['provider','category','capabilities','scope','checked','source'],(32,650,1856,370),'Source-verified product information')
+    grid(p,'Providers',['provider','category','capabilities','scope','checked','source'],(32,650,900,370),'Source-verified product information')
+    grid(p,'Features',['provider','feature','documented_value','checked','source'],(952,650,936,370),'Individual feature evidence')
     p=PAGES[2][0]
     slicer(p,'Costs','input_pln',(1540,16,330,100))
     grid(p,'Costs',['provider','stage','input_pln','documented_fee_pln','fee_pct','status','scope','source'],(32,160,1856,500),'Documented fee components (PLN equivalent)')

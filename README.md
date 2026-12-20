@@ -10,7 +10,7 @@ GitHub-hosted Actions runs four times daily (00:21, 06:21, 12:21, 18:21 UTC), va
 
 ## Research modules
 
-* Regional landscape: 14 providers and wallet products, official documentation, selected legal operators and ESMA register matches for Poland, Germany and Czechia.
+* Regional landscape: 17 providers and wallet products, 42 separately sourced feature observations, selected legal operators and ESMA register matches for Poland, Germany and Czechia.
 * Costs: public schedule components for standard amounts (100, 1,000, 5,000 PLN, translated using NBP's dated EUR reference) and same-snapshot USDC/EUR order-book buy/sell cost estimates. An account/order preview is needed for complete end-to-end corridors; no prices or fees are invented. The dashboard marks component estimates separately from unavailable quotes.
 * API quality: observed HTTP results, latency, response hashes, asset coverage, source timestamp age and deviation versus the median of available aggregate sources. The median is a descriptive reference and is not ground truth. Provider-specific timestamp differences are explicit. Raw market API responses and aggregator prices are not redistributed.
 * Spot markets: calculated spread, finite-depth book liquidity, hypothetical purchase slippage and historical daily return/risk metrics. USD and USDT quote books are distinct. A truncated book provides only a lower bound for depth.
@@ -34,7 +34,7 @@ python -m http.server 8000 --directory docs
 
 The observation archive retains the latest 120 runs and Git retains prior versions. Every scheduled job is serialized. Source access and regional product availability may change. The report displays the original research dates alongside automated collection dates. Product-level and jurisdiction-specific legal status must be checked against the responsible authority and product agreement.
 
-`analyze.py` generates versioned SQLite and CSV datasets and reproducible research views (`research/queries.sql`). `research_report.py` renders the dated eleven-page research report and two-page executive brief automatically. The Power BI project in `report/` connects to the same public JSON feed; `build_powerbi.py` regenerates its eight-page PBIP/PBIR/TMDL source. The cloud-hosted web report operates independently of Power BI Desktop or Service.
+`analyze.py` generates versioned SQLite and CSV datasets and reproducible research views (`research/queries.sql`). `research_report.py` renders a dated full research report and two-page executive brief automatically. The Power BI project in `report/` connects to the same public JSON feed; `build_powerbi.py` regenerates its eight-page PBIP/PBIR/TMDL source. The cloud-hosted web report operates independently of Power BI Desktop or Service.
 
 ## Source use
 

@@ -19,6 +19,7 @@ def build():
     con = sqlite3.connect(temporary)
     schema = {
         'providers':payload['providers'],
+        'features':payload['features'],
         'registry':payload['latest']['registry'],
         'fee_scenarios':payload['latest']['fee_scenarios'],
         'checks':[r for h in history for r in h['checks']],

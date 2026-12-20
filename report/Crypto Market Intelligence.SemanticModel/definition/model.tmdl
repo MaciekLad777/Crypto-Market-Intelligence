@@ -7,6 +7,7 @@ model Model
 		returnErrorValuesAsNull
 
 ref table Providers
+ref table Features
 ref table Registry
 ref table Costs
 ref table StablecoinBooks
