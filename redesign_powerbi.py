@@ -33,6 +33,10 @@ def label(value):
 
 def box(root, page, key, kind, xywh, query=None, objects=None, title=None, accent=WHITE, card=False):
     x, y, w, h = xywh
+    if key not in ('page-title','footer','live takeaway') and y >= 148:
+        scale=(1010-236)/(1010-148)
+        y=round(236+(y-148)*scale)
+        h=round(h*scale)
     visual_id = ident(page + key)
     v = {'visualType': kind}
     if query:
@@ -63,6 +67,12 @@ def metric(root,page,table,measure,title,x,width=452,aggregate=False):
     objects={'labels':prop(fontSize=num(39),bold=expression('true'),color=color(NAVY),labelDisplayUnits=num(1)),
              'categoryLabels':prop(show=expression('false'))}
     box(root,page,'metric '+measure,'card',(x,148,width,144),{'Values':[p]},objects,title)
+
+
+def takeaway(root,page,table,measure):
+    objects={'labels':prop(fontSize=num(20),color=color(INK),bold=expression('true')),
+             'categoryLabels':prop(show=expression('false')),'wordWrap':prop(show=expression('true'))}
+    box(root,page,'live takeaway','card',(24,148,1872,76),{'Values':[projection(table,measure,True)]},objects,'Key takeaway',accent='#DFF1F2')
 
 
 def chart(root,page,key,table,category,measures,xywh,title,hue=TEAL,kind='clusteredBarChart'):
@@ -115,6 +125,7 @@ def build_pages(root):
 
     p=PAGES[0][0]
     text_banner(root,p,'Crypto Market Intelligence  |  Market pulse','Market returns, realized risk, liquidity and derivatives • latest available observations')
+    takeaway(root,p,'MarketHistory','Market takeaway')
     metric(root,p,'MarketHistory','Thirty day return','Mean 30-day return | covered assets',24)
     metric(root,p,'MarketHistory','Thirty day volatility','Mean 30-day annualized volatility',496)
     metric(root,p,'Liquidity','Median spread bps','Median observed bid-ask spread | bps',968)
@@ -128,7 +139,8 @@ def build_pages(root):
     footer(root,p,'Returns use completed candles. Funding includes settled rates only. Liquidity is observed, with USD and USDT pairs shown explicitly.')
 
     p=PAGES[1][0]
-    text_banner(root,p,'API reliability benchmark  |  Every request is evidence','Availability, response time and cross-source price agreement • ongoing 14-day collection')
+    text_banner(root,p,'API reliability benchmark  |  Every request is evidence','Availability, response time and cross-source price agreement • hourly 72-hour cloud benchmark')
+    takeaway(root,p,'Checks','API takeaway')
     metric(root,p,'Checks','Request count','Total observed API requests',24)
     metric(root,p,'Checks','Passed count','Requests passed',496)
     metric(root,p,'Checks','Pass rate','Observed pass rate',968)
@@ -139,10 +151,11 @@ def build_pages(root):
     chart(root,p,'reliability by run','Checks','run',['Pass rate'],(24,740,696,270),'Pass rate by chronological collection run | hover for UTC time',TEAL,'lineChart')
     table(root,p,'request exceptions','Checks',['provider','kind','status','http','error'],(736,740,624,270),'Request outcomes and error evidence')
     table(root,p,'price disagreement','PriceQuality',['provider','asset',('deviation_bps','Deviation bps',False),('age_seconds','Age seconds',False)],(1376,740,520,270),'Cross-source price and freshness')
-    footer(root,p,'Includes the recorded local baseline and cloud runs. Benchmark accumulates over time; provider differences also reflect endpoint mix and runner restrictions.')
+    footer(root,p,'Formal cloud benchmark: selected hourly samples only. Provider differences reflect endpoint mix and runner restrictions; observations are not long-term uptime.')
 
     p=PAGES[2][0]
     text_banner(root,p,'Platforms & transaction costs  |  Compare market access','Product coverage, documented fee components, regional register matches and conversion costs')
+    takeaway(root,p,'Costs','Cost takeaway')
     metric(root,p,'Providers','Research services','Services & products researched',24)
     metric(root,p,'OperatorRegister','Listed operators','Matching operator-country entries',496)
     slicer(root,p,'regions','OperatorRegister','country',(968,148,452,144),'Jurisdiction')
@@ -157,6 +170,7 @@ def build_pages(root):
 
     p=PAGES[3][0]
     text_banner(root,p,'Stablecoins & DeFi  |  Stress and network activity','USDC historical depeg, finalized Ethereum transfers and observed protocol TVL changes')
+    takeaway(root,p,'CaseCandles','Stablecoin takeaway')
     metric(root,p,'CaseCandles','Observed hourly low deviation','Historical USDC low deviation | bps',24)
     metric(root,p,'OnChain','transfer_count','Finalized USDC transfers | sampled window',496,aggregate=True)
     metric(root,p,'OnChain','distinct_addresses','Distinct addresses | sampled window',968,aggregate=True)

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "7b0ac67b5f45211acc77",
   "position": {
     "x": 1040,
-    "y": 822,
-    "width": 856,
-    "height": 188,
+    "y": 841,
     "z": 0,
-    "tabOrder": 9260
+    "height": 169,
+    "width": 856,
+    "tabOrder": 9450
   },
   "visual": {
     "visualType": "tableEx",
@@ -146,21 +146,21 @@
             "columnAdjustment": {
               "expr": {
                 "Literal": {
-                  "Value": "'fixedWidth'"
-                }
-              }
-            },
-            "customColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'fitToContent'"
                 }
               }
             },
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }

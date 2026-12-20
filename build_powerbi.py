@@ -2,6 +2,7 @@
 import hashlib
 import json
 import uuid
+from insight_measures import INSIGHTS, measure_lines, benchmark_selection
 from pathlib import Path
 
 BASE = Path(__file__).parent / 'report'
@@ -23,8 +24,8 @@ TABLES = {
     'OperatorRegister': ('Raw[latest][registry]', fields('provider operator country status home_country lei registration_date source observed_at')),
     'Costs': ('Raw[latest][fee_scenarios]',fields('provider stage status checked observed_at source scope','documented_fee_pln fee_pct','input_pln')),
     'StablecoinBooks': ('List.Select(Raw[latest][observations], each _[kind] = "stablecoin_book")',fields('provider asset quote status observed_at source','input_eur roundtrip_spread_cost_pln roundtrip_spread_bps modeled_net_eur','input_pln')),
-    'Checks': ('List.Combine(List.Transform(Raw[history], each _[checks]))',fields('provider kind source observed_at run status error sha256','elapsed_ms','http records')),
-    'PriceQuality': ('List.Combine(List.Transform(Raw[history], each _[price_quality]))',fields('provider asset source observed_at price_time timestamp_kind','deviation_bps age_seconds','comparable_sources')),
+    'Checks': (benchmark_selection('checks'),fields('provider kind source observed_at run status error sha256','elapsed_ms','http records')),
+    'PriceQuality': (benchmark_selection('price_quality'),fields('provider asset source observed_at price_time timestamp_kind','deviation_bps age_seconds','comparable_sources')),
     'Liquidity': ('List.Select(Raw[latest][observations], each _[kind] = "liquidity")',fields('provider asset quote snapshot_time observed_at source','spread_bps bid_depth_05 ask_depth_05 buy_slippage_bps_1000','bid_levels ask_levels','depth_complete_05')),
     'MarketHistory': ('List.Select(Raw[latest][observations], each _[kind] = "history")',fields('provider asset quote as_of source','return_1d return_7d return_30d annualized_volatility_30d max_drawdown_30d volume_vs_30d_median','sample_days')),
     'Funding': ('List.Select(Raw[latest][observations], each _[kind] = "settled_funding")',fields('provider asset instrument quote settlement source','settled_funding_rate')),
@@ -40,7 +41,7 @@ TABLES = {
 MEASURES = {
     'Providers': {'Research services':('COUNTROWS(Providers)','0')},
     'OperatorRegister': {'Listed operators':('CALCULATE(COUNTROWS(OperatorRegister), OperatorRegister[status] = "listed")','0')},
-    'Checks': {'Request count':('COUNTROWS(Checks)','0'), 'Passed count':('CALCULATE(COUNTROWS(Checks), Checks[status] = "passed")','0'),
+    'Checks': {'Request count':('COALESCE(COUNTROWS(Checks), 0)','0'), 'Passed count':('COALESCE(CALCULATE(COUNTROWS(Checks), Checks[status] = "passed"), 0)','0'),
                'Pass rate':('DIVIDE([Passed count], [Request count])','0.0%'), 'Median latency ms':('MEDIAN(Checks[elapsed_ms])','0.0')},
     'Liquidity': {'Median spread bps':('MEDIAN(Liquidity[spread_bps])','0.0000')},
     'MarketHistory': {'Thirty day return':('AVERAGE(MarketHistory[return_30d])','0.00%'), 'Thirty day volatility':('AVERAGE(MarketHistory[annualized_volatility_30d])','0.00%')},
@@ -89,6 +90,8 @@ def build():
         parts=['table '+table,'']
         for label,(dax,fmt) in MEASURES.get(table,{}).items():
             parts += [f"\tmeasure '{label}' = {dax}",f'\t\tformatString: {fmt}','']
+        if table in INSIGHTS:
+            parts += measure_lines(*INSIGHTS[table])
         for col,dtype in cols.items():
             parts += [f'\tcolumn {col}',f'\t\tdataType: {dtype}','\t\tsummarizeBy: none',f'\t\tsourceColumn: {col}']
             if dtype=='double':

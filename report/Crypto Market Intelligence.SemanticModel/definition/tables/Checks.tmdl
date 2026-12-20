@@ -1,82 +1,113 @@
 table Checks
+	lineageTag: 09434c53-bbb6-41d0-96d3-28da9beb8381
 
-	measure 'Request count' = COUNTROWS(Checks)
+	measure 'Request count' = COALESCE(COUNTROWS(Checks), 0)
 		formatString: 0
+		lineageTag: 7fc7e052-dc54-42d6-a376-c932abf80412
 
-	measure 'Passed count' = CALCULATE(COUNTROWS(Checks), Checks[status] = "passed")
+	measure 'Passed count' = COALESCE(CALCULATE(COUNTROWS(Checks), Checks[status] = "passed"), 0)
 		formatString: 0
+		lineageTag: 30775a05-500c-4e07-998a-86b5cc1f5b42
 
 	measure 'Pass rate' = DIVIDE([Passed count], [Request count])
 		formatString: 0.0%
+		lineageTag: d0fab6c0-a1a2-4034-bea5-cd8986471b3e
 
 	measure 'Median latency ms' = MEDIAN(Checks[elapsed_ms])
 		formatString: 0.0
+		lineageTag: 8d01f6ad-05ba-4bb8-b602-e59a9253c17e
+
+	measure 'API takeaway' =
+			VAR Attempts = [Request count]
+			VAR SuccessRate = [Pass rate]
+			VAR BySource = ADDCOLUMNS(VALUES(Checks[provider]), "@Attempts", [Request count], "@PassRate", [Pass rate])
+			VAR FailedSources = FILTER(BySource, [@Attempts] > 0 && [@PassRate] < 1)
+			VAR Lowest = TOPN(1, FailedSources, [@PassRate], ASC, Checks[provider], ASC)
+			VAR LowestSource = MAXX(Lowest, Checks[provider])
+			VAR LowestRate = MINX(Lowest, [@PassRate])
+			RETURN
+			    IF(Attempts = 0, "The formal cloud benchmark has no collected attempts yet.",
+			        FORMAT(SuccessRate, "0.0%", "en-US") & " of " & FORMAT(Attempts, "#,0", "en-US") & " observed checks passed. " &
+			        IF(ISEMPTY(FailedSources), "Every observed source passed its checks.", LowestSource & " had the lowest observed pass rate (" & FORMAT(LowestRate, "0.0%", "en-US") & ")."))
+		lineageTag: dcd7da98-e19d-4e71-844f-cc504d378dc5
 
 	column provider
 		dataType: string
+		lineageTag: a6b815d6-475e-45b2-86c7-6593b8b42480
 		summarizeBy: none
 		sourceColumn: provider
 
 	column kind
 		dataType: string
+		lineageTag: a557f7a4-1c8d-41a3-88a6-b2bdc3033e36
 		summarizeBy: none
 		sourceColumn: kind
 
 	column source
 		dataType: string
+		lineageTag: 8c2477a9-8833-486f-b7d4-53eff92c000f
 		summarizeBy: none
 		sourceColumn: source
 
 	column observed_at
 		dataType: string
+		lineageTag: 9973eb3e-82df-4fbe-908a-a97bb3eb0175
 		summarizeBy: none
 		sourceColumn: observed_at
 
 	column run
 		dataType: string
+		lineageTag: 34bf7b43-cec6-4ed0-b264-55d1bf3ece8c
 		summarizeBy: none
 		sourceColumn: run
 
 	column status
 		dataType: string
+		lineageTag: 522a6847-8476-4891-a502-2ddc5526b29a
 		summarizeBy: none
 		sourceColumn: status
 
 	column error
 		dataType: string
+		lineageTag: 5dbe1c2d-bf0d-4dfe-a391-e8c22de62985
 		summarizeBy: none
 		sourceColumn: error
 
 	column sha256
 		dataType: string
+		lineageTag: 5cbdf0f2-2280-4be8-ab7b-b7e49936b016
 		summarizeBy: none
 		sourceColumn: sha256
 
 	column elapsed_ms
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 88ab4ca9-85dc-4b65-9301-aa8c0d794c29
 		summarizeBy: none
 		sourceColumn: elapsed_ms
-		formatString: #,0.0000
 
 	column http
 		dataType: int64
+		lineageTag: f4812fbc-1737-47f9-a857-813c1729ce39
 		summarizeBy: none
 		sourceColumn: http
 
 	column records
 		dataType: int64
+		lineageTag: 8cc22493-56e2-4def-b274-f387d10fa0a5
 		summarizeBy: none
 		sourceColumn: records
 
 	partition Checks = m
 		mode: import
 		source =
-			let
-				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
-				Records = List.Combine(List.Transform(Raw[history], each _[checks])),
-				Data = Table.FromRecords(Records, {"provider", "kind", "source", "observed_at", "run", "status", "error", "sha256", "elapsed_ms", "http", "records"}, MissingField.UseNull),
-				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"kind", type text}, {"source", type text}, {"observed_at", type text}, {"run", type text}, {"status", type text}, {"error", type text}, {"sha256", type text}, {"elapsed_ms", type number}, {"http", Int64.Type}, {"records", Int64.Type}}, "en-US")
-			in
-				Typed
+				let
+					Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+					Records = List.Combine(List.Transform(List.Select(Raw[history], each List.Contains(try Raw[benchmark][selected_runs] otherwise {}, _[run])), each _[checks])),
+					Data = Table.FromRecords(Records, {"provider", "kind", "source", "observed_at", "run", "status", "error", "sha256", "elapsed_ms", "http", "records"}, MissingField.UseNull),
+					Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"kind", type text}, {"source", type text}, {"observed_at", type text}, {"run", type text}, {"status", type text}, {"error", type text}, {"sha256", type text}, {"elapsed_ms", type number}, {"http", Int64.Type}, {"records", Int64.Type}}, "en-US")
+				in
+					Typed
 
 	annotation PBI_ResultType = Table
+

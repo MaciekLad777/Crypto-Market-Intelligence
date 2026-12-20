@@ -1,43 +1,61 @@
 table CaseCandles
+	lineageTag: 8822aa1a-0874-4c4e-9b46-5a4db4b56249
 
 	measure 'Observed close deviation' = AVERAGE(CaseCandles[close_deviation_bps])
 		formatString: 0.00
+		lineageTag: e67ca932-deab-40de-9bb2-1d85eed2934f
 
 	measure 'Observed hourly low deviation' = MIN(CaseCandles[low_deviation_bps])
 		formatString: 0.00
+		lineageTag: 020fcd95-c0bc-4196-bdc8-c00036173c0a
+
+	measure 'Stablecoin takeaway' =
+			VAR WorstDeviation = [Observed hourly low deviation]
+			VAR Transfers = MAX(OnChain[transfer_count])
+			VAR Historical = IF(ISBLANK(WorstDeviation), "No historical USDC low is available.",
+			    "Historical USDC low: $" & FORMAT(1 + WorstDeviation / 10000, "0.000", "en-US") & ".")
+			VAR CurrentWindow = IF(ISBLANK(Transfers), " No finalized transfer sample is available.",
+			    " The latest finalized block sample recorded " & FORMAT(Transfers, "#,0", "en-US") & " USDC transfers.")
+			RETURN Historical & CurrentWindow
+		lineageTag: 84de8e20-d374-4721-9e1c-921d3d073717
 
 	column time
 		dataType: string
+		lineageTag: 2be80007-a857-46bd-897c-8f4b5b9a2dd4
 		summarizeBy: none
 		sourceColumn: time
 
 	column close_deviation_bps
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 03836794-2a69-45ec-bc57-abe9e3a4e122
 		summarizeBy: none
 		sourceColumn: close_deviation_bps
-		formatString: #,0.0000
 
 	column low_deviation_bps
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 707f6982-be56-45b3-bd21-3b9c03a04a7a
 		summarizeBy: none
 		sourceColumn: low_deviation_bps
-		formatString: #,0.0000
 
 	column volume_vs_window_median
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 01348419-f363-4ede-a87a-c1deb4ef46d3
 		summarizeBy: none
 		sourceColumn: volume_vs_window_median
-		formatString: #,0.0000
 
 	partition CaseCandles = m
 		mode: import
 		source =
-			let
-				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
-				Records = if Raw[case_study] = null then {} else Raw[case_study][candles],
-				Data = Table.FromRecords(Records, {"time", "close_deviation_bps", "low_deviation_bps", "volume_vs_window_median"}, MissingField.UseNull),
-				Typed = Table.TransformColumnTypes(Data, {{"time", type text}, {"close_deviation_bps", type number}, {"low_deviation_bps", type number}, {"volume_vs_window_median", type number}}, "en-US")
-			in
-				Typed
+				let
+					Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+					Records = if Raw[case_study] = null then {} else Raw[case_study][candles],
+					Data = Table.FromRecords(Records, {"time", "close_deviation_bps", "low_deviation_bps", "volume_vs_window_median"}, MissingField.UseNull),
+					Typed = Table.TransformColumnTypes(Data, {{"time", type text}, {"close_deviation_bps", type number}, {"low_deviation_bps", type number}, {"volume_vs_window_median", type number}}, "en-US")
+				in
+					Typed
 
 	annotation PBI_ResultType = Table
+

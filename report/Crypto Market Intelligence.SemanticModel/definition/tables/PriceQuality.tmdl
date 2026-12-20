@@ -1,61 +1,72 @@
 table PriceQuality
+	lineageTag: 3192258a-da48-4c1e-9adb-a4a2e318f306
 
 	column provider
 		dataType: string
+		lineageTag: 17fc7ade-30df-4503-a2c8-4e61c2982b07
 		summarizeBy: none
 		sourceColumn: provider
 
 	column asset
 		dataType: string
+		lineageTag: b7d621d5-d5a9-44ae-9b37-de0832ded28f
 		summarizeBy: none
 		sourceColumn: asset
 
 	column source
 		dataType: string
+		lineageTag: b0673a0d-6154-4290-8ab8-fc32f4ebf336
 		summarizeBy: none
 		sourceColumn: source
 
 	column observed_at
 		dataType: string
+		lineageTag: f9093962-b4d9-4a80-953b-dbc9fa326a65
 		summarizeBy: none
 		sourceColumn: observed_at
 
 	column price_time
 		dataType: string
+		lineageTag: 3f8527ed-76c0-4a95-8249-16906ebc6a56
 		summarizeBy: none
 		sourceColumn: price_time
 
 	column timestamp_kind
 		dataType: string
+		lineageTag: 02a675cd-da74-437b-9fb2-d4146bc09c6d
 		summarizeBy: none
 		sourceColumn: timestamp_kind
 
 	column deviation_bps
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 37d8d019-760c-4073-a3ea-8fadd0ad9f03
 		summarizeBy: none
 		sourceColumn: deviation_bps
-		formatString: #,0.0000
 
 	column age_seconds
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 9f4cab1a-b1a2-4ab7-a3f2-95506fac1cce
 		summarizeBy: none
 		sourceColumn: age_seconds
-		formatString: #,0.0000
 
 	column comparable_sources
 		dataType: int64
+		lineageTag: 2c261f8f-03b2-4159-91ad-e73d58b87984
 		summarizeBy: none
 		sourceColumn: comparable_sources
 
 	partition PriceQuality = m
 		mode: import
 		source =
-			let
-				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
-				Records = List.Combine(List.Transform(Raw[history], each _[price_quality])),
-				Data = Table.FromRecords(Records, {"provider", "asset", "source", "observed_at", "price_time", "timestamp_kind", "deviation_bps", "age_seconds", "comparable_sources"}, MissingField.UseNull),
-				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"source", type text}, {"observed_at", type text}, {"price_time", type text}, {"timestamp_kind", type text}, {"deviation_bps", type number}, {"age_seconds", type number}, {"comparable_sources", Int64.Type}}, "en-US")
-			in
-				Typed
+				let
+					Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+					Records = List.Combine(List.Transform(List.Select(Raw[history], each List.Contains(try Raw[benchmark][selected_runs] otherwise {}, _[run])), each _[price_quality])),
+					Data = Table.FromRecords(Records, {"provider", "asset", "source", "observed_at", "price_time", "timestamp_kind", "deviation_bps", "age_seconds", "comparable_sources"}, MissingField.UseNull),
+					Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"asset", type text}, {"source", type text}, {"observed_at", type text}, {"price_time", type text}, {"timestamp_kind", type text}, {"deviation_bps", type number}, {"age_seconds", type number}, {"comparable_sources", Int64.Type}}, "en-US")
+				in
+					Typed
 
 	annotation PBI_ResultType = Table
+

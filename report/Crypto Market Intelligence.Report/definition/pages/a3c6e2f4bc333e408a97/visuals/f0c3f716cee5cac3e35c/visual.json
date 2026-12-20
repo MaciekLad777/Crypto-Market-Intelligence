@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Includes the recorded local baseline and cloud runs. Benchmark accumulates over time; provider differences also reflect endpoint mix and runner restrictions.",
+                    "value": "Formal cloud benchmark: selected hourly samples only. Provider differences reflect endpoint mix and runner restrictions; observations are not long-term uptime.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "fontFamily": "Segoe UI",

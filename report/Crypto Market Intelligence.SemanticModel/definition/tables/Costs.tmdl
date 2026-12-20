@@ -1,66 +1,93 @@
 table Costs
+	lineageTag: 20117dd0-e95b-40eb-9ea2-15ce4c5de6da
+
+	measure 'Cost takeaway' =
+			VAR Amount = IF(HASONEVALUE(Costs[input_pln]), SELECTEDVALUE(Costs[input_pln]),
+			    IF(CONTAINS(VALUES(Costs[input_pln]), Costs[input_pln], 1000), 1000, MIN(Costs[input_pln])))
+			VAR Comparable = FILTER(Costs, Costs[input_pln] = Amount && Costs[stage] = "EUR SEPA withdrawal" && NOT ISBLANK(Costs[documented_fee_pln]))
+			VAR Low = TOPN(1, Comparable, Costs[documented_fee_pln], ASC, Costs[provider], ASC)
+			VAR High = TOPN(1, Comparable, Costs[documented_fee_pln], DESC, Costs[provider], ASC)
+			VAR LowFee = MINX(Low, Costs[documented_fee_pln])
+			VAR HighFee = MAXX(High, Costs[documented_fee_pln])
+			RETURN
+			    IF(ISEMPTY(Comparable), "No comparable published EUR SEPA withdrawal fee is available for this selection.",
+			        "PLN " & FORMAT(Amount, "#,0", "en-US") & " scenario: published EUR SEPA withdrawal fees " &
+			        IF(COUNTROWS(Comparable) = 1, "are PLN " & FORMAT(LowFee, "0.00", "en-US") & " at " & MAXX(Low, Costs[provider]) & ".",
+			            "range from PLN " & FORMAT(LowFee, "0.00", "en-US") & " (" & MAXX(Low, Costs[provider]) & ") to PLN " & FORMAT(HighFee, "0.00", "en-US") & " (" & MAXX(High, Costs[provider]) & ")."))
+		lineageTag: 6b8be2e9-ce26-46b3-a52a-0ba51f50380e
 
 	column provider
 		dataType: string
+		lineageTag: 2530cc4d-ecdd-4a6b-81a4-7833c3dda2a6
 		summarizeBy: none
 		sourceColumn: provider
 
 	column stage
 		dataType: string
+		lineageTag: dca79c67-f7d8-4463-822c-ee00b86bc00b
 		summarizeBy: none
 		sourceColumn: stage
 
 	column status
 		dataType: string
+		lineageTag: 66489615-245c-453f-80e7-97f11bee7e5a
 		summarizeBy: none
 		sourceColumn: status
 
 	column checked
 		dataType: string
+		lineageTag: 1450c1d7-77f2-4436-a42d-0d5dcb1906a6
 		summarizeBy: none
 		sourceColumn: checked
 
 	column observed_at
 		dataType: string
+		lineageTag: 870bbc1e-4189-4179-a6ec-af4ead7f82f7
 		summarizeBy: none
 		sourceColumn: observed_at
 
 	column source
 		dataType: string
+		lineageTag: 9f9b480a-1046-47d5-944a-9466c6c45dab
 		summarizeBy: none
 		sourceColumn: source
 
 	column scope
 		dataType: string
+		lineageTag: 7f418eef-99fe-4f3f-ab54-5f3911400a42
 		summarizeBy: none
 		sourceColumn: scope
 
 	column documented_fee_pln
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 30a3c32d-7181-4b99-b416-22578dcfb51f
 		summarizeBy: none
 		sourceColumn: documented_fee_pln
-		formatString: #,0.0000
 
 	column fee_pct
 		dataType: double
+		formatString: #,0.0000
+		lineageTag: 2245bc1e-e964-4777-ab02-c10bac4293b3
 		summarizeBy: none
 		sourceColumn: fee_pct
-		formatString: #,0.0000
 
 	column input_pln
 		dataType: int64
+		lineageTag: 80fec2b8-9dce-4e2a-9708-d35c6edc2ea4
 		summarizeBy: none
 		sourceColumn: input_pln
 
 	partition Costs = m
 		mode: import
 		source =
-			let
-				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
-				Records = Raw[latest][fee_scenarios],
-				Data = Table.FromRecords(Records, {"provider", "stage", "status", "checked", "observed_at", "source", "scope", "documented_fee_pln", "fee_pct", "input_pln"}, MissingField.UseNull),
-				Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"stage", type text}, {"status", type text}, {"checked", type text}, {"observed_at", type text}, {"source", type text}, {"scope", type text}, {"documented_fee_pln", type number}, {"fee_pct", type number}, {"input_pln", Int64.Type}}, "en-US")
-			in
-				Typed
+				let
+					Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+					Records = Raw[latest][fee_scenarios],
+					Data = Table.FromRecords(Records, {"provider", "stage", "status", "checked", "observed_at", "source", "scope", "documented_fee_pln", "fee_pct", "input_pln"}, MissingField.UseNull),
+					Typed = Table.TransformColumnTypes(Data, {{"provider", type text}, {"stage", type text}, {"status", type text}, {"checked", type text}, {"observed_at", type text}, {"source", type text}, {"scope", type text}, {"documented_fee_pln", type number}, {"fee_pct", type number}, {"input_pln", Int64.Type}}, "en-US")
+				in
+					Typed
 
 	annotation PBI_ResultType = Table
+
