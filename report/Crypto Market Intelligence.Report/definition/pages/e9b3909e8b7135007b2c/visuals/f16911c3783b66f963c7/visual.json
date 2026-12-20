@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "country"
                 }
               },
-              "queryRef": "Registry.country",
+              "queryRef": "OperatorRegister.country",
               "nativeQueryRef": "country",
               "active": true,
               "displayName": "country"
@@ -40,13 +40,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "Listed operators"
                 }
               },
-              "queryRef": "Registry.Listed operators",
+              "queryRef": "OperatorRegister.Listed operators",
               "nativeQueryRef": "Listed operators",
               "active": true,
               "displayName": "Listed operators"

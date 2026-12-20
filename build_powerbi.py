@@ -20,7 +20,7 @@ TABLES = {
     'Providers': ('Raw[providers]', fields('provider category operator scope capabilities source checked evidence')),
     'Features': ('Raw[features]',fields('provider feature documented_value source checked status')),
     'ServiceQA': ('Raw[service_qa]',fields('test_id provider environment steps expected actual status source checked')),
-    'Registry': ('Raw[latest][registry]', fields('provider operator country status home_country lei registration_date source observed_at')),
+    'OperatorRegister': ('Raw[latest][registry]', fields('provider operator country status home_country lei registration_date source observed_at')),
     'Costs': ('Raw[latest][fee_scenarios]',fields('provider stage status checked observed_at source scope','documented_fee_pln fee_pct','input_pln')),
     'StablecoinBooks': ('List.Select(Raw[latest][observations], each _[kind] = "stablecoin_book")',fields('provider asset quote status observed_at source','input_eur roundtrip_spread_cost_pln roundtrip_spread_bps modeled_net_eur','input_pln')),
     'Checks': ('List.Combine(List.Transform(Raw[history], each _[checks]))',fields('provider kind source observed_at run status error sha256','elapsed_ms','http records')),
@@ -39,7 +39,7 @@ TABLES = {
 }
 MEASURES = {
     'Providers': {'Research services':('COUNTROWS(Providers)','0')},
-    'Registry': {'Listed operators':('CALCULATE(COUNTROWS(Registry), Registry[status] = "listed")','0')},
+    'OperatorRegister': {'Listed operators':('CALCULATE(COUNTROWS(OperatorRegister), OperatorRegister[status] = "listed")','0')},
     'Checks': {'Request count':('COUNTROWS(Checks)','0'), 'Passed count':('CALCULATE(COUNTROWS(Checks), Checks[status] = "passed")','0'),
                'Pass rate':('DIVIDE([Passed count], [Request count])','0.0%'), 'Median latency ms':('MEDIAN(Checks[elapsed_ms])','0.0')},
     'Liquidity': {'Median spread bps':('MEDIAN(Liquidity[spread_bps])','0.0000')},
@@ -95,11 +95,11 @@ def text_box(page,name,text,position,size=18):
 
 
 def grid(page,table,cols,position,title):
-    visual(page,table+title,'tableEx',position,{'Values':[projection(table,c) for c in cols]},objects={'total':[{'properties':{'totals':expression('false')}}],'columnHeaders':[{'properties':{'columnAdjustment':expression("'growToFit'"),'autoSizeColumnWidth':expression('true')}}]},title=title)
+    visual(page,('Registry' if table == 'OperatorRegister' else table)+title,'tableEx',position,{'Values':[projection(table,c) for c in cols]},objects={'total':[{'properties':{'totals':expression('false')}}],'columnHeaders':[{'properties':{'columnAdjustment':expression("'growToFit'"),'autoSizeColumnWidth':expression('true')}}]},title=title)
 
 
 def slicer(page,table,col,position):
-    visual(page,table+col,'slicer',position,{'Values':[projection(table,col)]},objects={'data':[{'properties':{'mode':expression("'Dropdown'")}}],'selection':[{'properties':{'singleSelect':expression('false')}}]},title=col.replace('_',' ').capitalize())
+    visual(page,('Registry' if table == 'OperatorRegister' else table)+col,'slicer',position,{'Values':[projection(table,col)]},objects={'data':[{'properties':{'mode':expression("'Dropdown'")}}],'selection':[{'properties':{'singleSelect':expression('false')}}]},title=col.replace('_',' ').capitalize())
 
 
 def chart(page,table,category,measure,position,title):
@@ -141,8 +141,17 @@ def build():
         collist='{'+', '.join('"'+c+'"' for c in cols)+'}'
         typelist='{'+', '.join('{"'+c+'", '+('type '+mtypes[t] if t!='int64' else 'Int64.Type')+'}' for c,t in cols.items())+'}'
         parts += [f'\tpartition {table} = m','\t\tmode: import','\t\tsource =','\t\t\tlet',f'\t\t\t\tRaw = Json.Document(Web.Contents("{FEED}")),',f'\t\t\t\tRecords = {selection},',f'\t\t\t\tData = Table.FromRecords(Records, {collist}, MissingField.UseNull),',f'\t\t\t\tTyped = Table.TransformColumnTypes(Data, {typelist}, "en-US")','\t\t\tin','\t\t\t\tTyped','','\tannotation PBI_ResultType = Table','']
+        if table == 'OperatorRegister':
+            # Keep the register import independent from the JSON record hierarchy.
+            start = parts.index('\t\t\tlet')
+            parts[start:] = ['\t\t\tlet',
+                f'\t\t\t\tRegisterCsv = Csv.Document(Web.Contents("{FEED.replace("data.json", "exports/registry.csv")}"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),',
+                '\t\t\t\tRegisterHeaders = Table.PromoteHeaders(RegisterCsv, [PromoteAllScalars=true]),',
+                f'\t\t\t\tRegisterFields = Table.SelectColumns(RegisterHeaders, {collist}, MissingField.UseNull),',
+                f'\t\t\t\tRegisterTyped = Table.TransformColumnTypes(RegisterFields, {typelist}, "en-US")',
+                '\t\t\tin', '\t\t\t\tRegisterTyped', '', '\tannotation PBI_ResultType = Table', '']
         write(MODEL/'definition/tables'/f'{table}.tmdl','\n'.join(parts))
-    write(MODEL/'definition/relationships.tmdl','relationship ProviderRegistry\n\tfromColumn: Registry.provider\n\ttoColumn: Providers.provider\n\nrelationship ProviderCosts\n\tfromColumn: Costs.provider\n\ttoColumn: Providers.provider\n\nrelationship ProviderFeatures\n\tfromColumn: Features.provider\n\ttoColumn: Providers.provider\n')
+    write(MODEL/'definition/relationships.tmdl','relationship ProviderRegistry\n\tfromColumn: OperatorRegister.provider\n\ttoColumn: Providers.provider\n\nrelationship ProviderCosts\n\tfromColumn: Costs.provider\n\ttoColumn: Providers.provider\n\nrelationship ProviderFeatures\n\tfromColumn: Features.provider\n\ttoColumn: Providers.provider\n')
     js(REPORT/'definition/version.json',{'$schema':SCHEMA+'item/report/definition/versionMetadata/1.0.0/schema.json','version':'2.0.0'})
     js(REPORT/'definition/report.json',{'$schema':SCHEMA+'item/report/definition/report/3.5.0/schema.json','themeCollection':{'baseTheme':{'name':'CY26SU02','reportVersionAtImport':{'visual':'2.6.0','report':'3.1.0','page':'2.3.0'},'type':'SharedResources'}},'resourcePackages':[{'name':'SharedResources','type':'SharedResources','items':[{'name':'CY26SU02','path':'BaseThemes/CY26SU02.json','type':'BaseTheme'}]}],'settings':{'useEnhancedTooltips':False},'linguisticSchemaSyncVersion':2})
     js(REPORT/'definition/pages/pages.json',{'$schema':SCHEMA+'item/report/definition/pagesMetadata/1.0.0/schema.json','pageOrder':[ident(p) for p,_ in PAGES],'activePageName':ident(PAGES[0][0])})
@@ -153,11 +162,11 @@ def build():
         text_box(page,'subtitle',subtitle,(32,82,1150,55),18)
     p=PAGES[0][0]
     chart(p,'Checks','provider','Passed count',(32,160,912,860),'Passed observations by source')
-    chart(p,'Registry','country','Listed operators',(968,160,920,420),'Matched operator entries by region')
+    chart(p,'OperatorRegister','country','Listed operators',(968,160,920,420),'Matched operator entries by region')
     grid(p,'Providers',['provider','category','checked'],(968,604,920,416),'Research coverage')
     p=PAGES[1][0]
-    slicer(p,'Registry','country',(1550,16,320,100));slicer(p,'Providers','category',(1220,16,310,100))
-    grid(p,'Registry',['provider','country','operator','status','home_country','registration_date','source'],(32,160,1856,465),'Regional register results')
+    slicer(p,'OperatorRegister','country',(1550,16,320,100));slicer(p,'Providers','category',(1220,16,310,100))
+    grid(p,'OperatorRegister',['provider','country','operator','status','home_country','registration_date','source'],(32,160,1856,465),'Regional register results')
     grid(p,'Providers',['provider','category','capabilities','scope','checked','source'],(32,650,900,370),'Source-verified product information')
     grid(p,'Features',['provider','feature','documented_value','checked','source'],(952,650,936,370),'Individual feature evidence')
     p=PAGES[2][0]

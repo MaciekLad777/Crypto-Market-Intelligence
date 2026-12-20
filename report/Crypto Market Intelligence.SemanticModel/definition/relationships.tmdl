@@ -1,5 +1,5 @@
 relationship ProviderRegistry
-	fromColumn: Registry.provider
+	fromColumn: OperatorRegister.provider
 	toColumn: Providers.provider
 
 relationship ProviderCosts

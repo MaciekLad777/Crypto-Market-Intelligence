@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "country"
                 }
               },
-              "queryRef": "Registry.country",
+              "queryRef": "OperatorRegister.country",
               "nativeQueryRef": "country",
               "active": true,
               "displayName": "country"

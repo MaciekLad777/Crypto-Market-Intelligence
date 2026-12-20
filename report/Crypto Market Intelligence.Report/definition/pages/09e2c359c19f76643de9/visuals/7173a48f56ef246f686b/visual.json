@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "provider"
                 }
               },
-              "queryRef": "Registry.provider",
+              "queryRef": "OperatorRegister.provider",
               "nativeQueryRef": "provider",
               "active": true,
               "displayName": "provider"
@@ -36,13 +36,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "country"
                 }
               },
-              "queryRef": "Registry.country",
+              "queryRef": "OperatorRegister.country",
               "nativeQueryRef": "country",
               "active": true,
               "displayName": "country"
@@ -52,13 +52,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "operator"
                 }
               },
-              "queryRef": "Registry.operator",
+              "queryRef": "OperatorRegister.operator",
               "nativeQueryRef": "operator",
               "active": true,
               "displayName": "operator"
@@ -68,13 +68,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "status"
                 }
               },
-              "queryRef": "Registry.status",
+              "queryRef": "OperatorRegister.status",
               "nativeQueryRef": "status",
               "active": true,
               "displayName": "status"
@@ -84,13 +84,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "home_country"
                 }
               },
-              "queryRef": "Registry.home_country",
+              "queryRef": "OperatorRegister.home_country",
               "nativeQueryRef": "home_country",
               "active": true,
               "displayName": "Home country"
@@ -100,13 +100,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "registration_date"
                 }
               },
-              "queryRef": "Registry.registration_date",
+              "queryRef": "OperatorRegister.registration_date",
               "nativeQueryRef": "registration_date",
               "active": true,
               "displayName": "Registration date"
@@ -116,13 +116,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Registry"
+                      "Entity": "OperatorRegister"
                     }
                   },
                   "Property": "source"
                 }
               },
-              "queryRef": "Registry.source",
+              "queryRef": "OperatorRegister.source",
               "nativeQueryRef": "source",
               "active": true,
               "displayName": "source"

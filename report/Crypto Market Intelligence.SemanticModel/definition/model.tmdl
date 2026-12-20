@@ -9,7 +9,7 @@ model Model
 ref table Providers
 ref table Features
 ref table ServiceQA
-ref table Registry
+ref table OperatorRegister
 ref table Costs
 ref table StablecoinBooks
 ref table Checks
