@@ -17,14 +17,15 @@ def build():
     if temporary.exists():
         temporary.unlink()
     con = sqlite3.connect(temporary)
+    selected_runs=set(payload.get('benchmark',{}).get('selected_runs',[]))
     schema = {
         'providers':payload['providers'],
         'features':payload['features'],
         'service_qa':payload.get('service_qa',[]),
         'registry':payload['latest']['registry'],
         'fee_scenarios':payload['latest']['fee_scenarios'],
-        'checks':[r for h in history for r in h['checks']],
-        'price_quality':[dict(r,run=h['run']) for h in history for r in h['price_quality']],
+        'checks':[dict(r,benchmark_selected=h['run'] in selected_runs) for h in history for r in h['checks']],
+        'price_quality':[dict(r,run=h['run'],benchmark_selected=h['run'] in selected_runs) for h in history for r in h['price_quality']],
     }
     for kind in sorted({x['kind'] for h in history for x in h['observations']}):
         schema[kind]=[r for h in history for r in h['observations'] if r['kind']==kind]
@@ -33,9 +34,13 @@ def build():
         schema['case_block_windows']=payload['case_study']['windows']
         schema['case_chronology']=payload['case_study']['chronology']
     for name,rows in schema.items():
-        if not rows:
-            continue
+        path=exports/f'{name}.csv'
         columns = list(dict.fromkeys(k for row in rows for k in row))
+        if not columns and path.exists():
+            with path.open(encoding='utf-8',newline='') as previous:
+                columns=next(csv.reader(previous),[])
+        if not columns:
+            continue
         definitions = []
         for col in columns:
             values = [r[col] for r in rows if r.get(col) is not None]
@@ -43,7 +48,7 @@ def build():
             definitions.append(f'"{col}" {dtype}')
         con.execute(f'CREATE TABLE "{name}" ({", ".join(definitions)})')
         con.executemany(f'INSERT INTO "{name}" VALUES ({", ".join("?" for _ in columns)})', [[r.get(c) for c in columns] for r in rows])
-        with (exports/f'{name}.csv').open('w',newline='',encoding='utf-8') as file:
+        with path.open('w',newline='',encoding='utf-8') as file:
             writer=csv.DictWriter(file,fieldnames=columns);writer.writeheader();writer.writerows(rows)
     con.executescript(SQL.read_text(encoding='utf-8'))
     summary = con.execute('SELECT provider, requests, passed, pass_rate FROM api_source_summary ORDER BY provider').fetchall()

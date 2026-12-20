@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from benchmark import endpoint_id, retain_history, summary, slot_start, PROTOCOL, REQUESTS
 
 ROOT = Path(__file__).parent
 ASSETS = {'BTC': ('bitcoin', 'btc-bitcoin', 90), 'ETH': ('ethereum', 'eth-ethereum', 80),
@@ -39,10 +40,16 @@ def iso_epoch(value, ms=False):
     return datetime.fromtimestamp(finite(value) / (1000 if ms else 1), timezone.utc).isoformat()
 
 
-def get_json(provider, kind, url, parse, body=None):
+def get_json(provider, kind, url, parse, body=None, expected_assets=None):
     start = time.perf_counter()
     stamp = datetime.now(timezone.utc).isoformat()
+    key = endpoint_id(provider, kind, url, body)
+    expected = set(expected_assets or ())
+    scope = json.dumps({k:v for k,v in (body or {}).items() if k != 'startTime'},sort_keys=True) if body else None
     meta = dict(provider=provider, kind=kind, source=url, observed_at=stamp, run=RUN,
+                endpoint_id=key, request_id=f'{RUN}/{key}', request_scope=scope,
+                expected_assets=','.join(sorted(expected)) or None, expected_asset_count=len(expected) or None,
+                returned_assets=None, covered_asset_count=0 if expected else None,coverage_complete=False if expected else None,
                 http=None, status='failed', elapsed_ms=None, sha256=None, records=0, error=None)
     try:
         req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
@@ -51,18 +58,26 @@ def get_json(provider, kind, url, parse, body=None):
             raw = response.read(12_000_000)
             meta['http'] = response.status
         meta['received_at'] = datetime.now(timezone.utc).isoformat()
+        meta['response_elapsed_ms'] = round((time.perf_counter()-start)*1000)
         meta['sha256'] = hashlib.sha256(raw).hexdigest()
         data = parse(json.loads(raw))
         if not data:
             raise ValueError('No valid records returned')
+        returned = {row['asset'] for row in data if row.get('asset')}
+        if kind=='aggregate_price' and len(returned)!=len(data):
+            raise ValueError('Duplicate or missing asset identity in aggregate response')
+        if returned: meta['returned_assets'] = ','.join(sorted(returned))
+        if expected:
+            meta.update(covered_asset_count=len(returned & expected), coverage_complete=expected <= returned)
         meta.update(status='passed', records=len(data))
         return meta, data
     except urllib.error.HTTPError as error:
-        meta.update(http=error.code, error=f'HTTP {error.code}')
+        meta.update(http=error.code, error=f'HTTP {error.code}', received_at=datetime.now(timezone.utc).isoformat())
     except (ValueError, KeyError, TypeError, IndexError, OSError, urllib.error.URLError) as error:
         meta['error'] = str(error)[:180]
     finally:
         meta['elapsed_ms'] = round((time.perf_counter() - start) * 1000)
+        meta['finished_at'] = datetime.now(timezone.utc).isoformat()
     return meta, []
 
 
@@ -70,6 +85,13 @@ def price_row(symbol, value, timestamp=None, timestamp_kind='price'):
     value = finite(value)
     if value <= 0:
         raise ValueError('Non-positive price')
+    if timestamp:
+        try:
+            parsed = datetime.fromisoformat(timestamp.replace('Z','+00:00'))
+            if parsed.tzinfo is None: raise ValueError('Missing timezone')
+            timestamp = parsed.astimezone(timezone.utc).isoformat()
+        except (ValueError,TypeError,AttributeError):
+            timestamp=None; timestamp_kind='invalid'
     return dict(asset=symbol, price=value, price_time=timestamp, timestamp_kind=timestamp_kind)
 
 
@@ -342,11 +364,11 @@ def fee_scenarios(fees, fx):
 
 def jobs():
     ids = ','.join(v[0] for v in ASSETS.values())
-    yield ('CoinGecko','aggregate_price',f'https://api.coingecko.com/api/v3/simple/price?ids={ids}&vs_currencies=usd&include_last_updated_at=true',gecko)
-    yield ('CoinMarketCap','aggregate_price','https://pro-api.coinmarketcap.com/public-api/v2/simple/price?symbol='+','.join(ASSETS)+'&convert=USD',cmc)
+    yield ('CoinGecko','aggregate_price',f'https://api.coingecko.com/api/v3/simple/price?ids={ids}&vs_currencies=usd&include_last_updated_at=true',gecko,None,tuple(ASSETS))
+    yield ('CoinMarketCap','aggregate_price','https://pro-api.coinmarketcap.com/public-api/v2/simple/price?symbol='+','.join(ASSETS)+'&convert=USD',cmc,None,tuple(ASSETS))
     for symbol in ('BTC','ETH','SOL','USDC'):
-        yield ('CoinPaprika','aggregate_price','https://api.coinpaprika.com/v1/tickers/'+ASSETS[symbol][1],paprika)
-    yield ('CoinLore','aggregate_price','https://api.coinlore.net/api/ticker/?id='+','.join(str(v[2]) for v in ASSETS.values()),lore)
+        yield ('CoinPaprika','aggregate_price','https://api.coinpaprika.com/v1/tickers/'+ASSETS[symbol][1],paprika,None,(symbol,))
+    yield ('CoinLore','aggregate_price','https://api.coinlore.net/api/ticker/?id='+','.join(str(v[2]) for v in ASSETS.values()),lore,None,tuple(ASSETS))
     for asset in ('BTC','ETH','SOL','XRP','ADA','DOGE','AVAX','USDC'):
         pair = ('XBT' if asset == 'BTC' else asset)+'USD'
         yield ('Kraken','history',f'https://api.kraken.com/0/public/OHLC?pair={pair}&interval=1440',lambda x,a=asset:kraken_history(a,x))
@@ -387,6 +409,8 @@ def price_quality(rows):
     for asset in ASSETS:
         current = [r for r in rows if r['asset'] == asset]
         prices = [r['price'] for r in current]
+        received = [datetime.fromisoformat(r.get('received_at',r['observed_at'])) for r in current]
+        receipt_span = (max(received)-min(received)).total_seconds() if received else None
         median = statistics.median(prices) if prices else None
         for row in current:
             age = None
@@ -395,15 +419,18 @@ def price_quality(rows):
                 age = (datetime.fromisoformat(row.get('received_at', row['observed_at']))-dt).total_seconds()
             # Only derived comparisons; no raw vendor prices or API payloads are exported.
             results.append({k:row[k] for k in ('provider','asset','observed_at','source','price_time','timestamp_kind')} |
-                           dict(deviation_bps=(row['price']/median-1)*10000 if len(prices)>1 else None,
-                                comparable_sources=len(prices), age_seconds=age))
+                           dict(deviation_bps=(row['price']/median-1)*10000 if len({r['provider'] for r in current})>1 and receipt_span<=60 else None,
+                                comparable_sources=len({r['provider'] for r in current}), age_seconds=age,
+                                received_at=row.get('received_at',row['observed_at']), receipt_span_seconds=receipt_span,
+                                timestamp_status='future' if age is not None and age<0 else 'valid' if age is not None else row['timestamp_kind']))
     return results
 
 
 def main():
     results = []; checks = []; prices = []; books=[]
+    planned=list(jobs())
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        for meta, records in pool.map(lambda args:get_json(*args), jobs()):
+        for meta, records in pool.map(lambda args:get_json(*args), planned):
             checks.append(meta)
             for row in records:
                 row.update(provider=meta['provider'], kind=meta['kind'], observed_at=meta['observed_at'], received_at=meta['received_at'], source=meta['source'], run=RUN)
@@ -436,13 +463,20 @@ def main():
         checks.append(dict(provider='ESMA', kind='registry', source='https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv', observed_at=RUN, run=RUN, status='failed', error=str(error)[:180], records=0))
     else:
         checks.append(dict(provider='ESMA', kind='registry', source='https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv', observed_at=RUN, run=RUN, status='passed', records=len(reg)))
-    if not any(x['status']=='passed' for x in checks):
-        raise SystemExit('All sources failed; retaining prior snapshot')
+    for row in checks:
+        if 'endpoint_id' not in row:
+            key=endpoint_id(row['provider'],row['kind'],row['source'])
+            row.update(endpoint_id=key,request_id=f'{RUN}/{key}',request_scope='composite source check',finished_at=datetime.now(timezone.utc).isoformat())
+    expected_ids={endpoint_id(job[0],job[1],job[2],job[4] if len(job)>4 else None) for job in planned}
+    expected_ids.update(endpoint_id(r['provider'],r['kind'],r['source']) for r in checks if r['kind'] in ('onchain','registry'))
+    assert len(checks)==REQUESTS and len(expected_ids)==REQUESTS and {r['endpoint_id'] for r in checks}==expected_ids, 'Incomplete or duplicate endpoint attempts'
     quality = price_quality(prices)
     history = read_json(ROOT/'data/history.json', [])
     for row in checks+results+quality:
-        row['environment']=ENVIRONMENT
-    entry = dict(run=RUN, environment=ENVIRONMENT, trigger=TRIGGER, checks=checks, observations=results, price_quality=quality,
+        row.update(environment=ENVIRONMENT,trigger=TRIGGER,benchmark_slot=slot_start(NOW).isoformat() if ENVIRONMENT=='github_actions' else None,protocol_version=PROTOCOL)
+    entry = dict(run=RUN, environment=ENVIRONMENT, trigger=TRIGGER, protocol_version=PROTOCOL,
+                 benchmark_slot=slot_start(NOW).isoformat() if ENVIRONMENT=='github_actions' else None,
+                 workflow_run_id=os.getenv('GITHUB_RUN_ID'),workflow_run_attempt=os.getenv('GITHUB_RUN_ATTEMPT'), checks=checks, observations=results, price_quality=quality,
                  registry=reg, fee_scenarios=fee_scenarios(fees,[r for r in results if r['kind']=='fx']))
     for h in history:
         if 'environment' not in h:
@@ -454,9 +488,11 @@ def main():
                 if record['provider']=='Kanga Exchange' and record['stage']=='EUR withdrawal':
                     record['status']='superseded: corrected fee floor'
                     record['correction_source']='https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md'
-    history = [h for h in history if h['run'] != RUN][-119:] + [entry]
+    history = retain_history(history,entry)
+    latest = entry if any(x['status']=='passed' for x in checks) else next((h for h in reversed(history[:-1]) if any(x['status']=='passed' for x in h['checks'])),entry)
+    if latest is not entry: print('All sources failed; retaining prior market snapshot and archiving the failed attempts')
     atomic_json(ROOT/'data/history.json', history)
-    atomic_json(ROOT/'docs/data.json', dict(latest=entry, history=[dict(run=h['run'], environment=h['environment'], trigger=h['trigger'], checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees, features=features, service_qa=service_qa, case_study=read_json(ROOT/'research/case_study.json',None)))
+    atomic_json(ROOT/'docs/data.json', dict(latest=latest, benchmark=summary(history,datetime.now(timezone.utc)), history=[dict(run=h['run'], environment=h['environment'], trigger=h['trigger'], protocol_version=h.get('protocol_version'), benchmark_slot=h.get('benchmark_slot'), checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees, features=features, service_qa=service_qa, case_study=read_json(ROOT/'research/case_study.json',None)))
     print(f'{RUN}: {sum(c["status"]=="passed" for c in checks)}/{len(checks)} checks passed; {len(results)} observations; {len(quality)} aggregate comparisons')
 
 
