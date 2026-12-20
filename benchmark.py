@@ -1,4 +1,4 @@
-"""Track one cloud collection per six-hour benchmark slot; keep failures visible."""
+"""Track one cloud collection per hourly benchmark slot; keep failures visible."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import hashlib
@@ -9,9 +9,9 @@ import statistics
 import sys
 
 ROOT = Path(__file__).parent
-START = datetime(2026, 12, 20, 12, tzinfo=timezone.utc)
-SLOT = timedelta(hours=6)
-TOTAL = 56
+START = datetime(2026, 12, 20, 15, tzinfo=timezone.utc)
+SLOT = timedelta(hours=1)
+TOTAL = 72
 END = START + TOTAL * SLOT
 REQUESTS = 46
 PROTOCOL = 2
@@ -23,7 +23,7 @@ def utc(value):
 
 def slot_start(dt):
     dt = dt.astimezone(timezone.utc)
-    return dt.replace(hour=dt.hour // 6 * 6, minute=0, second=0, microsecond=0)
+    return dt.replace(minute=0, second=0, microsecond=0)
 
 
 def endpoint_id(provider, kind, url, body=None):
@@ -59,13 +59,26 @@ def selected_entries(history):
 def should_collect(history, event, now):
     if event != 'schedule':
         return True
-    slot = slot_start(now)
-    return not any(qualified(e) and slot_start(utc(e['run'])) == slot for e in history)
+    def collection_slot(dt):
+        hour=slot_start(dt)
+        if START <= hour < END:
+            return hour
+        return hour.replace(hour=hour.hour // 6 * 6)
+    slot = collection_slot(now)
+    return not any(qualified(e) and collection_slot(utc(e['run'])) == slot for e in history)
 
 
 def retain_history(history, entry):
     rows = sorted([h for h in history if h['run'] != entry['run']] + [entry], key=lambda x:x['run'])
-    protected = {e['run'] for e in selected_entries(rows).values()}
+    selected = selected_entries(rows)
+    for slot, sample in selected.items():
+        assigned=slot.isoformat()
+        for record in [sample]+sample.get('checks',[])+sample.get('observations',[])+sample.get('price_quality',[]):
+            old_slot=record.get('benchmark_slot')
+            if old_slot and old_slot!=assigned:
+                record.setdefault('previous_benchmark_slot',old_slot)
+            record['benchmark_slot']=assigned
+    protected = {e['run'] for e in selected.values()}
     protected.update(e['run'] for e in rows[-120:])
     return [e for e in rows if e['run'] in protected]
 
@@ -110,7 +123,7 @@ def summary(history, now):
             valid_timestamp_count=len(age),p50_age_seconds=statistics.median(age) if age else None,p95_age_seconds=p95(age),
             p50_abs_deviation_bps=statistics.median(deviation) if deviation else None,p95_abs_deviation_bps=p95(deviation)))
     return dict(protocol_version=PROTOCOL,window_start=START.isoformat(),window_end=END.isoformat(),
-                as_of=now.isoformat(),planned_slots=TOTAL,collected_slots=len(selected),
+                as_of=now.isoformat(),slot_hours=int(SLOT.total_seconds()/3600),planned_slots=TOTAL,collected_slots=len(selected),
                 missing_elapsed_slots=sum(s['status']=='missing' for s in slots),
                 expected_requests=TOTAL*REQUESTS,observed_requests=sum(s['requests'] for s in slots),
                 selected_runs=[e['run'] for e in selected.values()],slots=slots,endpoints=endpoint_summary,price_by_asset=price_summary)

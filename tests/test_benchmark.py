@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 import io
 import json
-from benchmark import START, END, SLOT, REQUESTS, PROTOCOL, endpoint_id, should_collect, selected_entries, summary, retain_history
+from benchmark import START, END, SLOT, REQUESTS, PROTOCOL, TOTAL, endpoint_id, should_collect, selected_entries, summary, retain_history
 from collect import get_json, jobs, price_row, cmc
 
 
@@ -18,14 +18,18 @@ class BenchmarkReliability(unittest.TestCase):
         self.assertTrue(should_collect([], 'schedule',first))
         data=[sample(first,trigger='push'),sample(first+timedelta(minutes=2),environment='local')]
         self.assertTrue(should_collect(data,'schedule',first+timedelta(hours=1)))
-        data.append(sample(first+timedelta(hours=1),failed=True))
-        self.assertFalse(should_collect(data,'schedule',first+timedelta(hours=2)))
+        data.append(sample(first+timedelta(minutes=10),failed=True))
+        self.assertFalse(should_collect(data,'schedule',first+timedelta(minutes=20)))
         self.assertTrue(should_collect(data,'schedule',START+SLOT))
-        self.assertTrue(should_collect(data,'workflow_dispatch',first+timedelta(hours=2)))
+        self.assertTrue(should_collect(data,'workflow_dispatch',first+timedelta(minutes=20)))
+        # Once the formal window ends, retain the original six-hour operational cadence.
+        after=END+timedelta(hours=3)
+        self.assertFalse(should_collect([sample(after)],'schedule',after+timedelta(hours=1)))
+        self.assertTrue(should_collect([sample(after)],'schedule',after+timedelta(hours=6)))
 
     def test_window_counts_distinct_slots_and_keeps_failures(self):
         a=sample(START+timedelta(minutes=24),failed=True)
-        b=sample(START+timedelta(hours=1),trigger='workflow_dispatch')
+        b=sample(START+timedelta(minutes=40),trigger='workflow_dispatch')
         c=sample(START+2*SLOT+timedelta(minutes=1))
         invalid=sample(START+SLOT);invalid['checks'].pop()
         report=summary([a,b,c,invalid],START+3*SLOT)
@@ -33,10 +37,14 @@ class BenchmarkReliability(unittest.TestCase):
         self.assertEqual(report['missing_elapsed_slots'],1)
         self.assertEqual(report['observed_requests'],2*REQUESTS)
         self.assertEqual(report['slots'][0]['passed'],0)
-        self.assertEqual(report['expected_requests'],56*REQUESTS)
+        self.assertEqual(report['expected_requests'],TOTAL*REQUESTS)
         self.assertEqual(len(selected_entries([sample(END)])),0)
         later=[sample(END+SLOT*i) for i in range(125)]
         self.assertIn(a,retain_history([a]+later[:-1],later[-1]))
+        legacy=sample(START+timedelta(minutes=14));legacy['benchmark_slot']=(START-timedelta(hours=3)).isoformat()
+        retained=retain_history([legacy],sample(START+SLOT))
+        self.assertEqual(retained[0]['benchmark_slot'],START.isoformat())
+        self.assertEqual(retained[0]['previous_benchmark_slot'],(START-timedelta(hours=3)).isoformat())
 
     def test_endpoint_identity_and_expected_coverage(self):
         self.assertEqual(endpoint_id('v','funding','https://v',{'coin':'BTC','startTime':1}),endpoint_id('v','funding','https://v',{'coin':'BTC','startTime':2}))

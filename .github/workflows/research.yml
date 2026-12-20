@@ -1,8 +1,8 @@
 name: Cloud research collection
 on:
   schedule:
-    # Retry each hour; only one complete collection per six-hour UTC slot is recorded.
-    - cron: '23 * * * *'
+    # Retry three times per hour. Benchmark slots collect once per hour; operational slots return to six hours afterward.
+    - cron: '11,31,51 * * * *'
   workflow_dispatch:
   push:
     paths:
