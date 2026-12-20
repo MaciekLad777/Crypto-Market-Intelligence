@@ -15,7 +15,7 @@ GitHub-hosted Actions runs four times daily (00:21, 06:21, 12:21, 18:21 UTC), va
 * API quality: observed HTTP results, latency, response hashes, asset coverage, source timestamp age and deviation versus the median of available aggregate sources. The median is a descriptive reference and is not ground truth. Provider-specific timestamp differences are explicit. Raw market API responses and aggregator prices are not redistributed.
 * Spot markets: calculated spread, finite-depth book liquidity, hypothetical purchase slippage and historical daily return/risk metrics. USD and USDT quote books are distinct. A truncated book provides only a lower bound for depth.
 * Perpetual markets: historical settled funding rates from OKX and Hyperliquid and USD-normalized open-interest snapshots. No future rates are included.
-* Blockchain: finalized Ethereum USDC event window, transfer count, token volume and address count, plus a traceable transaction. Address counts are not user counts. DeFi protocol change metrics from DefiLlama.
+* Blockchain: finalized Ethereum USDC event window, transfer count, token volume and address count, plus a traceable transaction. Address counts are not user counts. DeFi protocol change metrics from DefiLlama. The March 2023 USDC depeg case uses verified primary statements, 95 historical hourly Bitstamp candles and three matched 20-block Ethereum transfer samples (`case_study.py` and `research/case_study.json`).
 
 Initial evidence from the original three-provider study on 14 November 2026 is preserved in `research/`. Each current request is read-only, including Ethereum JSON-RPC and the Hyperliquid info endpoint. No private accounts, client information or transactions are used.
 

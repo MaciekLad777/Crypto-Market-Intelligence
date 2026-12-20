@@ -1,0 +1,647 @@
+{
+  "checked_at": "2026-12-20T01:08:09.051446+00:00",
+  "title": "March 2023 USDC depeg",
+  "source": "https://www.bitstamp.net/api/v2/ohlc/usdcusd/?step=3600&limit=96&start=1678406400&end=1678752000",
+  "source_sha256": "9ac2c08c09f8090325fd590c123d60b45dcbfef10d63025c233a1cdeca255825",
+  "block_source": "https://eth.drpc.org",
+  "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "candles": [
+    {
+      "time": "2023-03-10T01:00:00+00:00",
+      "close_deviation_bps": -0.700000000000145,
+      "low_deviation_bps": -0.700000000000145,
+      "volume_vs_window_median": 0.005250674891221304
+    },
+    {
+      "time": "2023-03-10T02:00:00+00:00",
+      "close_deviation_bps": -0.700000000000145,
+      "low_deviation_bps": -0.700000000000145,
+      "volume_vs_window_median": 0.00019415530137090078
+    },
+    {
+      "time": "2023-03-10T03:00:00+00:00",
+      "close_deviation_bps": -0.7999999999996898,
+      "low_deviation_bps": -0.7999999999996898,
+      "volume_vs_window_median": 0.1871497077221265
+    },
+    {
+      "time": "2023-03-10T04:00:00+00:00",
+      "close_deviation_bps": -0.40000000000040004,
+      "low_deviation_bps": -0.7999999999996898,
+      "volume_vs_window_median": 0.10033196640236589
+    },
+    {
+      "time": "2023-03-10T05:00:00+00:00",
+      "close_deviation_bps": 0.0,
+      "low_deviation_bps": -0.40000000000040004,
+      "volume_vs_window_median": 0.2848683285191817
+    },
+    {
+      "time": "2023-03-10T06:00:00+00:00",
+      "close_deviation_bps": 0.0,
+      "low_deviation_bps": -1.9999999999997797,
+      "volume_vs_window_median": 0.11227439075112247
+    },
+    {
+      "time": "2023-03-10T07:00:00+00:00",
+      "close_deviation_bps": -0.49999999999994493,
+      "low_deviation_bps": -0.49999999999994493,
+      "volume_vs_window_median": 0.12341189425542382
+    },
+    {
+      "time": "2023-03-10T08:00:00+00:00",
+      "close_deviation_bps": -7.000000000000339,
+      "low_deviation_bps": -7.000000000000339,
+      "volume_vs_window_median": 0.27287118324915044
+    },
+    {
+      "time": "2023-03-10T09:00:00+00:00",
+      "close_deviation_bps": -0.2999999999997449,
+      "low_deviation_bps": -0.2999999999997449,
+      "volume_vs_window_median": 0.012365257060985905
+    },
+    {
+      "time": "2023-03-10T10:00:00+00:00",
+      "close_deviation_bps": 0.0,
+      "low_deviation_bps": -0.20000000000020002,
+      "volume_vs_window_median": 0.0019268235778740301
+    },
+    {
+      "time": "2023-03-10T11:00:00+00:00",
+      "close_deviation_bps": -0.0999999999995449,
+      "low_deviation_bps": -0.2999999999997449,
+      "volume_vs_window_median": 0.47945427322567286
+    },
+    {
+      "time": "2023-03-10T12:00:00+00:00",
+      "close_deviation_bps": -0.0999999999995449,
+      "low_deviation_bps": -0.5999999999994898,
+      "volume_vs_window_median": 0.06443613620844628
+    },
+    {
+      "time": "2023-03-10T13:00:00+00:00",
+      "close_deviation_bps": -0.20000000000020002,
+      "low_deviation_bps": -1.9999999999997797,
+      "volume_vs_window_median": 0.0318374986194625
+    },
+    {
+      "time": "2023-03-10T14:00:00+00:00",
+      "close_deviation_bps": -0.2999999999997449,
+      "low_deviation_bps": -0.2999999999997449,
+      "volume_vs_window_median": 0.006749590226331009
+    },
+    {
+      "time": "2023-03-10T15:00:00+00:00",
+      "close_deviation_bps": -0.2999999999997449,
+      "low_deviation_bps": -1.40000000000029,
+      "volume_vs_window_median": 0.1947161923045502
+    },
+    {
+      "time": "2023-03-10T16:00:00+00:00",
+      "close_deviation_bps": 0.1999999999990898,
+      "low_deviation_bps": -0.20000000000020002,
+      "volume_vs_window_median": 7.360974895441673e-05
+    },
+    {
+      "time": "2023-03-10T17:00:00+00:00",
+      "close_deviation_bps": 0.1999999999990898,
+      "low_deviation_bps": -0.20000000000020002,
+      "volume_vs_window_median": 0.03978472093861624
+    },
+    {
+      "time": "2023-03-10T18:00:00+00:00",
+      "close_deviation_bps": -0.2999999999997449,
+      "low_deviation_bps": -30.59999999999952,
+      "volume_vs_window_median": 1.4988489517487924
+    },
+    {
+      "time": "2023-03-10T19:00:00+00:00",
+      "close_deviation_bps": -0.2999999999997449,
+      "low_deviation_bps": -1.40000000000029,
+      "volume_vs_window_median": 0.48038162589218997
+    },
+    {
+      "time": "2023-03-10T20:00:00+00:00",
+      "close_deviation_bps": -1.2999999999996348,
+      "low_deviation_bps": -7.000000000000339,
+      "volume_vs_window_median": 0.26326916072490497
+    },
+    {
+      "time": "2023-03-10T21:00:00+00:00",
+      "close_deviation_bps": -1.9999999999997797,
+      "low_deviation_bps": -30.00000000000003,
+      "volume_vs_window_median": 0.743460065989308
+    },
+    {
+      "time": "2023-03-10T22:00:00+00:00",
+      "close_deviation_bps": -20.09999999999956,
+      "low_deviation_bps": -89.90000000000053,
+      "volume_vs_window_median": 3.70069261307629
+    },
+    {
+      "time": "2023-03-10T23:00:00+00:00",
+      "close_deviation_bps": -22.699999999999942,
+      "low_deviation_bps": -83.80000000000054,
+      "volume_vs_window_median": 1.5083000138141365
+    },
+    {
+      "time": "2023-03-11T00:00:00+00:00",
+      "close_deviation_bps": -33.4000000000001,
+      "low_deviation_bps": -33.4000000000001,
+      "volume_vs_window_median": 0.7455207061754078
+    },
+    {
+      "time": "2023-03-11T01:00:00+00:00",
+      "close_deviation_bps": -20.799999999999706,
+      "low_deviation_bps": -76.00000000000051,
+      "volume_vs_window_median": 2.672386339717685
+    },
+    {
+      "time": "2023-03-11T02:00:00+00:00",
+      "close_deviation_bps": -7.000000000000339,
+      "low_deviation_bps": -29.299999999999883,
+      "volume_vs_window_median": 0.4168789859854451
+    },
+    {
+      "time": "2023-03-11T03:00:00+00:00",
+      "close_deviation_bps": -30.00000000000003,
+      "low_deviation_bps": -249.89999999999958,
+      "volume_vs_window_median": 3.100949786456275
+    },
+    {
+      "time": "2023-03-11T04:00:00+00:00",
+      "close_deviation_bps": -137.80000000000015,
+      "low_deviation_bps": -340.70000000000044,
+      "volume_vs_window_median": 4.080718628591448
+    },
+    {
+      "time": "2023-03-11T05:00:00+00:00",
+      "close_deviation_bps": -669.9999999999994,
+      "low_deviation_bps": -687.9999999999998,
+      "volume_vs_window_median": 7.61351375485304
+    },
+    {
+      "time": "2023-03-11T06:00:00+00:00",
+      "close_deviation_bps": -1180.6000000000006,
+      "low_deviation_bps": -1790.6999999999996,
+      "volume_vs_window_median": 5.161421116660873
+    },
+    {
+      "time": "2023-03-11T07:00:00+00:00",
+      "close_deviation_bps": -1373.2999999999995,
+      "low_deviation_bps": -1947.4000000000003,
+      "volume_vs_window_median": 3.163156609097197
+    },
+    {
+      "time": "2023-03-11T08:00:00+00:00",
+      "close_deviation_bps": -799.9999999999995,
+      "low_deviation_bps": -1750.0000000000005,
+      "volume_vs_window_median": 3.2959206092633924
+    },
+    {
+      "time": "2023-03-11T09:00:00+00:00",
+      "close_deviation_bps": -979.4999999999998,
+      "low_deviation_bps": -996.7000000000004,
+      "volume_vs_window_median": 3.1788329440867544
+    },
+    {
+      "time": "2023-03-11T10:00:00+00:00",
+      "close_deviation_bps": -1163.6000000000001,
+      "low_deviation_bps": -1163.6000000000001,
+      "volume_vs_window_median": 7.801664627562844
+    },
+    {
+      "time": "2023-03-11T11:00:00+00:00",
+      "close_deviation_bps": -908.9000000000003,
+      "low_deviation_bps": -1260.0999999999995,
+      "volume_vs_window_median": 2.431382080357119
+    },
+    {
+      "time": "2023-03-11T12:00:00+00:00",
+      "close_deviation_bps": -955.3999999999996,
+      "low_deviation_bps": -1114.8000000000002,
+      "volume_vs_window_median": 4.002841352069346
+    },
+    {
+      "time": "2023-03-11T13:00:00+00:00",
+      "close_deviation_bps": -884.2000000000005,
+      "low_deviation_bps": -1114.8000000000002,
+      "volume_vs_window_median": 3.3918133324531046
+    },
+    {
+      "time": "2023-03-11T14:00:00+00:00",
+      "close_deviation_bps": -849.9999999999997,
+      "low_deviation_bps": -1011.9999999999995,
+      "volume_vs_window_median": 1.8786418816625354
+    },
+    {
+      "time": "2023-03-11T15:00:00+00:00",
+      "close_deviation_bps": -760.1000000000003,
+      "low_deviation_bps": -893.5999999999999,
+      "volume_vs_window_median": 1.5974026293551549
+    },
+    {
+      "time": "2023-03-11T16:00:00+00:00",
+      "close_deviation_bps": -716.0999999999996,
+      "low_deviation_bps": -858.2,
+      "volume_vs_window_median": 1.2558983636905963
+    },
+    {
+      "time": "2023-03-11T17:00:00+00:00",
+      "close_deviation_bps": -499.8999999999998,
+      "low_deviation_bps": -781.3999999999999,
+      "volume_vs_window_median": 5.8259400995501816
+    },
+    {
+      "time": "2023-03-11T18:00:00+00:00",
+      "close_deviation_bps": -464.0999999999995,
+      "low_deviation_bps": -577.1999999999999,
+      "volume_vs_window_median": 1.0
+    },
+    {
+      "time": "2023-03-11T19:00:00+00:00",
+      "close_deviation_bps": -452.00000000000017,
+      "low_deviation_bps": -553.0999999999997,
+      "volume_vs_window_median": 0.8710184340260628
+    },
+    {
+      "time": "2023-03-11T20:00:00+00:00",
+      "close_deviation_bps": -266.6999999999997,
+      "low_deviation_bps": -489.19999999999965,
+      "volume_vs_window_median": 1.5297215718998676
+    },
+    {
+      "time": "2023-03-11T21:00:00+00:00",
+      "close_deviation_bps": -410.8999999999996,
+      "low_deviation_bps": -636.6000000000005,
+      "volume_vs_window_median": 1.6879609696581406
+    },
+    {
+      "time": "2023-03-11T22:00:00+00:00",
+      "close_deviation_bps": -499.80000000000024,
+      "low_deviation_bps": -517.4999999999997,
+      "volume_vs_window_median": 2.0932497281020024
+    },
+    {
+      "time": "2023-03-11T23:00:00+00:00",
+      "close_deviation_bps": -314.7,
+      "low_deviation_bps": -548.1999999999998,
+      "volume_vs_window_median": 1.314092077419449
+    },
+    {
+      "time": "2023-03-12T00:00:00+00:00",
+      "close_deviation_bps": -323.7000000000001,
+      "low_deviation_bps": -388.5000000000005,
+      "volume_vs_window_median": 1.1848711040381181
+    },
+    {
+      "time": "2023-03-12T01:00:00+00:00",
+      "close_deviation_bps": -150.00000000000014,
+      "low_deviation_bps": -359.09999999999997,
+      "volume_vs_window_median": 3.38768307099946
+    },
+    {
+      "time": "2023-03-12T02:00:00+00:00",
+      "close_deviation_bps": -150.00000000000014,
+      "low_deviation_bps": -272.9000000000004,
+      "volume_vs_window_median": 2.5732507852639244
+    },
+    {
+      "time": "2023-03-12T03:00:00+00:00",
+      "close_deviation_bps": -150.00000000000014,
+      "low_deviation_bps": -193.7,
+      "volume_vs_window_median": 2.2691587486482003
+    },
+    {
+      "time": "2023-03-12T04:00:00+00:00",
+      "close_deviation_bps": -150.00000000000014,
+      "low_deviation_bps": -289.8999999999996,
+      "volume_vs_window_median": 3.968335274898493
+    },
+    {
+      "time": "2023-03-12T05:00:00+00:00",
+      "close_deviation_bps": -200.00000000000017,
+      "low_deviation_bps": -247.19999999999965,
+      "volume_vs_window_median": 2.1595190260672945
+    },
+    {
+      "time": "2023-03-12T06:00:00+00:00",
+      "close_deviation_bps": -426.29999999999944,
+      "low_deviation_bps": -430.3999999999997,
+      "volume_vs_window_median": 0.528000255727094
+    },
+    {
+      "time": "2023-03-12T07:00:00+00:00",
+      "close_deviation_bps": -524.2999999999997,
+      "low_deviation_bps": -553.0000000000001,
+      "volume_vs_window_median": 1.0282201771530939
+    },
+    {
+      "time": "2023-03-12T08:00:00+00:00",
+      "close_deviation_bps": -476.60000000000036,
+      "low_deviation_bps": -530.8000000000002,
+      "volume_vs_window_median": 0.44615579110069176
+    },
+    {
+      "time": "2023-03-12T09:00:00+00:00",
+      "close_deviation_bps": -444.7000000000001,
+      "low_deviation_bps": -463.2000000000003,
+      "volume_vs_window_median": 0.8030611994004393
+    },
+    {
+      "time": "2023-03-12T10:00:00+00:00",
+      "close_deviation_bps": -412.00000000000017,
+      "low_deviation_bps": -426.10000000000036,
+      "volume_vs_window_median": 0.14450142317232123
+    },
+    {
+      "time": "2023-03-12T11:00:00+00:00",
+      "close_deviation_bps": -421.0999999999998,
+      "low_deviation_bps": -428.89999999999986,
+      "volume_vs_window_median": 0.1767367762174367
+    },
+    {
+      "time": "2023-03-12T12:00:00+00:00",
+      "close_deviation_bps": -427.69999999999976,
+      "low_deviation_bps": -449.1000000000001,
+      "volume_vs_window_median": 0.19206789165790988
+    },
+    {
+      "time": "2023-03-12T13:00:00+00:00",
+      "close_deviation_bps": -417.4,
+      "low_deviation_bps": -470.3999999999997,
+      "volume_vs_window_median": 2.401888258172793
+    },
+    {
+      "time": "2023-03-12T14:00:00+00:00",
+      "close_deviation_bps": -409.00000000000045,
+      "low_deviation_bps": -465.9000000000002,
+      "volume_vs_window_median": 1.0630629860828795
+    },
+    {
+      "time": "2023-03-12T15:00:00+00:00",
+      "close_deviation_bps": -409.59999999999997,
+      "low_deviation_bps": -445.79999999999956,
+      "volume_vs_window_median": 0.3463636693955801
+    },
+    {
+      "time": "2023-03-12T16:00:00+00:00",
+      "close_deviation_bps": -414.4000000000003,
+      "low_deviation_bps": -417.4,
+      "volume_vs_window_median": 0.05510409709156516
+    },
+    {
+      "time": "2023-03-12T17:00:00+00:00",
+      "close_deviation_bps": -343.0,
+      "low_deviation_bps": -410.1999999999995,
+      "volume_vs_window_median": 0.5372681202709202
+    },
+    {
+      "time": "2023-03-12T18:00:00+00:00",
+      "close_deviation_bps": -304.4000000000002,
+      "low_deviation_bps": -392.20000000000033,
+      "volume_vs_window_median": 1.0860446838981985
+    },
+    {
+      "time": "2023-03-12T19:00:00+00:00",
+      "close_deviation_bps": -326.9,
+      "low_deviation_bps": -359.00000000000045,
+      "volume_vs_window_median": 1.0578052395299162
+    },
+    {
+      "time": "2023-03-12T20:00:00+00:00",
+      "close_deviation_bps": -308.0000000000005,
+      "low_deviation_bps": -332.0999999999996,
+      "volume_vs_window_median": 0.5530194972214277
+    },
+    {
+      "time": "2023-03-12T21:00:00+00:00",
+      "close_deviation_bps": -316.69999999999976,
+      "low_deviation_bps": -322.7999999999997,
+      "volume_vs_window_median": 0.37515498581780105
+    },
+    {
+      "time": "2023-03-12T22:00:00+00:00",
+      "close_deviation_bps": -105.49999999999949,
+      "low_deviation_bps": -322.7000000000002,
+      "volume_vs_window_median": 3.799707693047207
+    },
+    {
+      "time": "2023-03-12T23:00:00+00:00",
+      "close_deviation_bps": -84.69999999999978,
+      "low_deviation_bps": -147.80000000000015,
+      "volume_vs_window_median": 0.9141048655481244
+    },
+    {
+      "time": "2023-03-13T00:00:00+00:00",
+      "close_deviation_bps": -48.39999999999955,
+      "low_deviation_bps": -500.00000000000045,
+      "volume_vs_window_median": 5.908841603650335
+    },
+    {
+      "time": "2023-03-13T01:00:00+00:00",
+      "close_deviation_bps": -59.09999999999971,
+      "low_deviation_bps": -110.2000000000003,
+      "volume_vs_window_median": 0.26086498914051004
+    },
+    {
+      "time": "2023-03-13T02:00:00+00:00",
+      "close_deviation_bps": -53.49999999999966,
+      "low_deviation_bps": -128.00000000000034,
+      "volume_vs_window_median": 1.2099355554972724
+    },
+    {
+      "time": "2023-03-13T03:00:00+00:00",
+      "close_deviation_bps": -69.90000000000052,
+      "low_deviation_bps": -69.90000000000052,
+      "volume_vs_window_median": 0.1796277798606855
+    },
+    {
+      "time": "2023-03-13T04:00:00+00:00",
+      "close_deviation_bps": -82.60000000000045,
+      "low_deviation_bps": -123.90000000000012,
+      "volume_vs_window_median": 0.12449319594655782
+    },
+    {
+      "time": "2023-03-13T05:00:00+00:00",
+      "close_deviation_bps": -97.1999999999995,
+      "low_deviation_bps": -104.60000000000025,
+      "volume_vs_window_median": 0.1345743029156741
+    },
+    {
+      "time": "2023-03-13T06:00:00+00:00",
+      "close_deviation_bps": -90.29999999999983,
+      "low_deviation_bps": -110.79999999999978,
+      "volume_vs_window_median": 0.3528763749819337
+    },
+    {
+      "time": "2023-03-13T07:00:00+00:00",
+      "close_deviation_bps": -84.89999999999998,
+      "low_deviation_bps": -92.60000000000046,
+      "volume_vs_window_median": 0.055365383143708244
+    },
+    {
+      "time": "2023-03-13T08:00:00+00:00",
+      "close_deviation_bps": -115.69999999999969,
+      "low_deviation_bps": -161.49999999999997,
+      "volume_vs_window_median": 1.2902962200096222
+    },
+    {
+      "time": "2023-03-13T09:00:00+00:00",
+      "close_deviation_bps": -96.39999999999982,
+      "low_deviation_bps": -500.00000000000045,
+      "volume_vs_window_median": 2.1962645834350645
+    },
+    {
+      "time": "2023-03-13T10:00:00+00:00",
+      "close_deviation_bps": -100.00000000000009,
+      "low_deviation_bps": -104.49999999999959,
+      "volume_vs_window_median": 2.3714995325995627
+    },
+    {
+      "time": "2023-03-13T11:00:00+00:00",
+      "close_deviation_bps": -100.00000000000009,
+      "low_deviation_bps": -117.00000000000044,
+      "volume_vs_window_median": 1.9314843540732185
+    },
+    {
+      "time": "2023-03-13T12:00:00+00:00",
+      "close_deviation_bps": -94.19999999999985,
+      "low_deviation_bps": -180.7000000000003,
+      "volume_vs_window_median": 2.7196406718532544
+    },
+    {
+      "time": "2023-03-13T13:00:00+00:00",
+      "close_deviation_bps": -36.399999999999764,
+      "low_deviation_bps": -133.2,
+      "volume_vs_window_median": 1.9438675602682867
+    },
+    {
+      "time": "2023-03-13T14:00:00+00:00",
+      "close_deviation_bps": -7.899999999999574,
+      "low_deviation_bps": -94.60000000000024,
+      "volume_vs_window_median": 8.327001420459643
+    },
+    {
+      "time": "2023-03-13T15:00:00+00:00",
+      "close_deviation_bps": -13.400000000000079,
+      "low_deviation_bps": -46.30000000000023,
+      "volume_vs_window_median": 4.229685038760695
+    },
+    {
+      "time": "2023-03-13T16:00:00+00:00",
+      "close_deviation_bps": -20.700000000000163,
+      "low_deviation_bps": -23.900000000000034,
+      "volume_vs_window_median": 0.48426601801756686
+    },
+    {
+      "time": "2023-03-13T17:00:00+00:00",
+      "close_deviation_bps": -18.799999999999926,
+      "low_deviation_bps": -29.40000000000054,
+      "volume_vs_window_median": 0.13945250798997616
+    },
+    {
+      "time": "2023-03-13T18:00:00+00:00",
+      "close_deviation_bps": -14.899999999999913,
+      "low_deviation_bps": -26.00000000000047,
+      "volume_vs_window_median": 0.029662389163816413
+    },
+    {
+      "time": "2023-03-13T19:00:00+00:00",
+      "close_deviation_bps": -12.999999999999678,
+      "low_deviation_bps": -24.999999999999467,
+      "volume_vs_window_median": 0.2120017974084618
+    },
+    {
+      "time": "2023-03-13T20:00:00+00:00",
+      "close_deviation_bps": -26.800000000000157,
+      "low_deviation_bps": -30.00000000000003,
+      "volume_vs_window_median": 1.917188491141864
+    },
+    {
+      "time": "2023-03-13T21:00:00+00:00",
+      "close_deviation_bps": -33.499999999999645,
+      "low_deviation_bps": -100.00000000000009,
+      "volume_vs_window_median": 2.074773386236443
+    },
+    {
+      "time": "2023-03-13T22:00:00+00:00",
+      "close_deviation_bps": -40.40000000000043,
+      "low_deviation_bps": -114.80000000000045,
+      "volume_vs_window_median": 0.8391873950455929
+    },
+    {
+      "time": "2023-03-13T23:00:00+00:00",
+      "close_deviation_bps": -44.69999999999974,
+      "low_deviation_bps": -86.10000000000007,
+      "volume_vs_window_median": 0.7972169504050839
+    }
+  ],
+  "windows": [
+    {
+      "target": "2023-03-10T12:00:00+00:00",
+      "end_time": "2023-03-10T11:59:59+00:00",
+      "start_block": 16797569,
+      "end_block": 16797588,
+      "transfers": 318,
+      "distinct_addresses": 315,
+      "gross_usdc": 10868087.119006997,
+      "mint_usdc": 0,
+      "burn_usdc": 0,
+      "top10_share": 0.717955517714504,
+      "example_transaction": "0xf7f2e7e45c5c1e5a7896f3d142b3eb8afa66c6ae2af331d1b88dc9546906a3c7",
+      "response_sha256": "0fa4fe4ae474780e9c4a45658fb225065acc7b18418bab5c8cf51568580671ab"
+    },
+    {
+      "target": "2023-03-11T12:00:00+00:00",
+      "end_time": "2023-03-11T11:59:59+00:00",
+      "start_block": 16804682,
+      "end_block": 16804701,
+      "transfers": 1103,
+      "distinct_addresses": 1292,
+      "gross_usdc": 86820121.78704496,
+      "mint_usdc": 0,
+      "burn_usdc": 16096.76,
+      "top10_share": 0.4203292092443065,
+      "example_transaction": "0xde16e6dcd21183c196cdec3c438fd88497e5590b841ee774d6d44b8be0932f77",
+      "response_sha256": "03f24271db3b2e1e53d17a2fda03d878405c9afdee6cfdc1951ed95406c1b845"
+    },
+    {
+      "target": "2023-03-13T12:00:00+00:00",
+      "end_time": "2023-03-13T11:59:59+00:00",
+      "start_block": 16818912,
+      "end_block": 16818931,
+      "transfers": 272,
+      "distinct_addresses": 300,
+      "gross_usdc": 120096986.39452596,
+      "mint_usdc": 0,
+      "burn_usdc": 0,
+      "top10_share": 0.9478719224075441,
+      "example_transaction": "0xe347bc534ed6977e39b7bf98dc7a67aa8339f14e333555f62e8111033a2a694b",
+      "response_sha256": "33f656321f28b59edaa0869809a9fe0e2fe5811167f361b54c6356a2f5dc3e93"
+    }
+  ],
+  "chronology": [
+    {
+      "date": "2023-03-10",
+      "event": "California authorities closed Silicon Valley Bank and FDIC became receiver.",
+      "source": "https://content.govdelivery.com/accounts/USFDIC/bulletins/34de35b"
+    },
+    {
+      "date": "2023-03-11",
+      "event": "Circle disclosed reserve exposure at the failed bank. The issuer later reported a $3.3 billion deposit, about 8% of its USDC reserves.",
+      "source": "https://www.circle.com/pressroom/3-3-billion-of-usdc-reserve-risk-removed-dollar-de-peg-closes"
+    },
+    {
+      "date": "2023-03-12",
+      "event": "US Treasury, Federal Reserve and FDIC announced protection of SVB depositors.",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm"
+    },
+    {
+      "date": "2023-03-13",
+      "event": "Circle published an update indicating expected restoration of access to the deposit and resumption of banking operations.",
+      "source": "https://www.circle.com/pressroom/3-3-billion-of-usdc-reserve-risk-removed-dollar-de-peg-closes"
+    }
+  ],
+  "limitation": "Hourly single-venue trade candles and three matched 20-block samples. These are historical descriptive observations: sample block flows do not measure total market flow, transfers may repeat and public addresses are not people. No attacker or causal attribution. No historical order book was available in this study."
+}

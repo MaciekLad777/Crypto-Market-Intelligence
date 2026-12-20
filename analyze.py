@@ -27,6 +27,10 @@ def build():
     }
     for kind in sorted({x['kind'] for h in history for x in h['observations']}):
         schema[kind]=[r for h in history for r in h['observations'] if r['kind']==kind]
+    if payload.get('case_study'):
+        schema['case_price_deviation']=payload['case_study']['candles']
+        schema['case_block_windows']=payload['case_study']['windows']
+        schema['case_chronology']=payload['case_study']['chronology']
     for name,rows in schema.items():
         if not rows:
             continue

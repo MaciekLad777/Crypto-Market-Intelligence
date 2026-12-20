@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import statistics
 import time
 import urllib.error
@@ -22,6 +23,9 @@ ASSETS = {'BTC': ('bitcoin', 'btc-bitcoin', 90), 'ETH': ('ethereum', 'eth-ethere
           'USDC': ('usd-coin', 'usdc-usd-coin', 33285), 'USDT': ('tether', 'usdt-tether', 518)}
 NOW = datetime.now(timezone.utc)
 RUN = NOW.isoformat(timespec='seconds')
+ENVIRONMENT = 'github_actions' if os.environ.get('GITHUB_ACTIONS')=='true' else 'local'
+TRIGGER = os.environ.get('GITHUB_EVENT_NAME','local') if ENVIRONMENT=='github_actions' else 'local'
+INITIAL_CLOUD_RUNS = {'2026-12-20T00:48:01+00:00','2026-12-20T01:03:24+00:00','2026-12-20T01:06:23+00:00'}
 
 
 def finite(value):
@@ -435,11 +439,18 @@ def main():
         raise SystemExit('All sources failed; retaining prior snapshot')
     quality = price_quality(prices)
     history = read_json(ROOT/'data/history.json', [])
-    entry = dict(run=RUN, checks=checks, observations=results, price_quality=quality,
+    for row in checks+results+quality:
+        row['environment']=ENVIRONMENT
+    entry = dict(run=RUN, environment=ENVIRONMENT, trigger=TRIGGER, checks=checks, observations=results, price_quality=quality,
                  registry=reg, fee_scenarios=fee_scenarios(fees,[r for r in results if r['kind']=='fx']))
+    for h in history:
+        if 'environment' not in h:
+            h.update(environment='github_actions' if h['run'] in INITIAL_CLOUD_RUNS else 'local', trigger='push' if h['run'] in INITIAL_CLOUD_RUNS else 'local')
+            for record in h['checks']+h['observations']+h['price_quality']:
+                record['environment']=h['environment']
     history = [h for h in history if h['run'] != RUN][-119:] + [entry]
     atomic_json(ROOT/'data/history.json', history)
-    atomic_json(ROOT/'docs/data.json', dict(latest=entry, history=[dict(run=h['run'], checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees, features=features))
+    atomic_json(ROOT/'docs/data.json', dict(latest=entry, history=[dict(run=h['run'], environment=h['environment'], trigger=h['trigger'], checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees, features=features, case_study=read_json(ROOT/'research/case_study.json',None)))
     print(f'{RUN}: {sum(c["status"]=="passed" for c in checks)}/{len(checks)} checks passed; {len(results)} observations; {len(quality)} aggregate comparisons')
 
 
