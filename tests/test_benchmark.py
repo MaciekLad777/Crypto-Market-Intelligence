@@ -4,7 +4,7 @@ from unittest.mock import patch
 import io
 import json
 from benchmark import START, END, SLOT, REQUESTS, PROTOCOL, endpoint_id, should_collect, selected_entries, summary, retain_history
-from collect import get_json, jobs, price_row
+from collect import get_json, jobs, price_row, cmc
 
 
 def sample(time, trigger='schedule', environment='github_actions', failed=False):
@@ -53,6 +53,10 @@ class BenchmarkReliability(unittest.TestCase):
         self.assertEqual(check['expected_asset_count'],2)
         self.assertEqual(len(records),1)
         self.assertEqual(price_row('BTC',100,'bad-date')['timestamp_kind'],'invalid')
+        response={'status':{'error_code':0,'timestamp':'2026-12-20T15:00:00Z'},'data':[{'symbol':'BTC','quotes':[{'symbol':'USD','price':100,'last_updated':'2026-12-20T14:59:00Z'}]},{'symbol':'ETH','quotes':[{'symbol':'USD','price':200}]}]}
+        parsed=cmc(response)
+        self.assertEqual(parsed[0]['price_time'],'2026-12-20T14:59:00+00:00')
+        self.assertIsNone(parsed[1]['price_time'])
 
 
 if __name__=='__main__': unittest.main()

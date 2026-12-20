@@ -103,8 +103,15 @@ def gecko(data):
 def cmc(data):
     if str(data['status']['error_code']) != '0':
         raise ValueError('Provider returned an error')
-    return [price_row(x['symbol'], q['price'], x.get('last_updated'), 'price' if x.get('last_updated') else 'unavailable')
-            for x in data['data'] if x['symbol'] in ASSETS for q in x['quotes'] if q['symbol'] == 'USD']
+    rows = []
+    for asset in data['data']:
+        if asset['symbol'] not in ASSETS:
+            continue
+        for quote in asset['quotes']:
+            if quote['symbol'] == 'USD':
+                timestamp=quote.get('last_updated') or asset.get('last_updated')
+                rows.append(price_row(asset['symbol'],quote['price'],timestamp,'price' if timestamp else 'unavailable'))
+    return rows
 
 
 def paprika(data):
