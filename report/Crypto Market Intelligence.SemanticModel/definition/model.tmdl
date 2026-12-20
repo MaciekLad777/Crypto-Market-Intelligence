@@ -8,6 +8,7 @@ model Model
 
 ref table Providers
 ref table Features
+ref table ServiceQA
 ref table Registry
 ref table Costs
 ref table StablecoinBooks
@@ -21,5 +22,8 @@ ref table Correlation
 ref table OnChain
 ref table DeFi
 ref table FX
+ref table CaseCandles
+ref table CaseWindows
+ref table CaseChronology
 
 annotation PBI_ProTooling = ["DevMode"]

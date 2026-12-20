@@ -1,0 +1,59 @@
+table ServiceQA
+
+	column test_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: test_id
+
+	column provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provider
+
+	column environment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: environment
+
+	column steps
+		dataType: string
+		summarizeBy: none
+		sourceColumn: steps
+
+	column expected
+		dataType: string
+		summarizeBy: none
+		sourceColumn: expected
+
+	column actual
+		dataType: string
+		summarizeBy: none
+		sourceColumn: actual
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column checked
+		dataType: string
+		summarizeBy: none
+		sourceColumn: checked
+
+	partition ServiceQA = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = Raw[service_qa],
+				Data = Table.FromRecords(Records, {"test_id", "provider", "environment", "steps", "expected", "actual", "status", "source", "checked"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"test_id", type text}, {"provider", type text}, {"environment", type text}, {"steps", type text}, {"expected", type text}, {"actual", type text}, {"status", type text}, {"source", type text}, {"checked", type text}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

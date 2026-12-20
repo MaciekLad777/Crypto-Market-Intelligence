@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e9aa43dd025d27b5c4e9",
+  "position": {
+    "x": 32,
+    "y": 82,
+    "width": 1150,
+    "height": 55,
+    "z": 0,
+    "tabOrder": 852
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Historical March 2023 observations, documented chronology and matched Ethereum block samples.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#15394A",
+                      "fontWeight": "normal",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

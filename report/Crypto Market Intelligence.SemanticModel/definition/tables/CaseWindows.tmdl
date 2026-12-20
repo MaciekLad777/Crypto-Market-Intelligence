@@ -1,0 +1,78 @@
+table CaseWindows
+
+	column target
+		dataType: string
+		summarizeBy: none
+		sourceColumn: target
+
+	column end_time
+		dataType: string
+		summarizeBy: none
+		sourceColumn: end_time
+
+	column example_transaction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: example_transaction
+
+	column response_sha256
+		dataType: string
+		summarizeBy: none
+		sourceColumn: response_sha256
+
+	column gross_usdc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gross_usdc
+		formatString: #,0.0000
+
+	column mint_usdc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: mint_usdc
+		formatString: #,0.0000
+
+	column burn_usdc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: burn_usdc
+		formatString: #,0.0000
+
+	column top10_share
+		dataType: double
+		summarizeBy: none
+		sourceColumn: top10_share
+		formatString: #,0.0000
+
+	column start_block
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: start_block
+
+	column end_block
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: end_block
+
+	column transfers
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: transfers
+
+	column distinct_addresses
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: distinct_addresses
+
+	partition CaseWindows = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = if Raw[case_study] = null then {} else Raw[case_study][windows],
+				Data = Table.FromRecords(Records, {"target", "end_time", "example_transaction", "response_sha256", "gross_usdc", "mint_usdc", "burn_usdc", "top10_share", "start_block", "end_block", "transfers", "distinct_addresses"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"target", type text}, {"end_time", type text}, {"example_transaction", type text}, {"response_sha256", type text}, {"gross_usdc", type number}, {"mint_usdc", type number}, {"burn_usdc", type number}, {"top10_share", type number}, {"start_block", Int64.Type}, {"end_block", Int64.Type}, {"transfers", Int64.Type}, {"distinct_addresses", Int64.Type}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

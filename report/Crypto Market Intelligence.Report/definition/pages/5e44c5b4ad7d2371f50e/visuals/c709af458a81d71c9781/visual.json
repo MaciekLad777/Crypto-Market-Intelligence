@@ -1,0 +1,194 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c709af458a81d71c9781",
+  "position": {
+    "x": 960,
+    "y": 620,
+    "width": 928,
+    "height": 400,
+    "z": 0,
+    "tabOrder": 7160
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseWindows"
+                    }
+                  },
+                  "Property": "end_time"
+                }
+              },
+              "queryRef": "CaseWindows.end_time",
+              "nativeQueryRef": "end_time",
+              "active": true,
+              "displayName": "End time"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseWindows"
+                    }
+                  },
+                  "Property": "start_block"
+                }
+              },
+              "queryRef": "CaseWindows.start_block",
+              "nativeQueryRef": "start_block",
+              "active": true,
+              "displayName": "Start block"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseWindows"
+                    }
+                  },
+                  "Property": "end_block"
+                }
+              },
+              "queryRef": "CaseWindows.end_block",
+              "nativeQueryRef": "end_block",
+              "active": true,
+              "displayName": "End block"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseWindows"
+                    }
+                  },
+                  "Property": "transfers"
+                }
+              },
+              "queryRef": "CaseWindows.transfers",
+              "nativeQueryRef": "transfers",
+              "active": true,
+              "displayName": "transfers"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseWindows"
+                    }
+                  },
+                  "Property": "gross_usdc"
+                }
+              },
+              "queryRef": "CaseWindows.gross_usdc",
+              "nativeQueryRef": "gross_usdc",
+              "active": true,
+              "displayName": "Gross usdc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseWindows"
+                    }
+                  },
+                  "Property": "example_transaction"
+                }
+              },
+              "queryRef": "CaseWindows.example_transaction",
+              "nativeQueryRef": "example_transaction",
+              "active": true,
+              "displayName": "Example transaction"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matched Ethereum transfer samples'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173749'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "92bba32217a2c855c4b3",
+  "position": {
+    "x": 32,
+    "y": 160,
+    "width": 1856,
+    "height": 430,
+    "z": 0,
+    "tabOrder": 1632
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseCandles"
+                    }
+                  },
+                  "Property": "time"
+                }
+              },
+              "queryRef": "CaseCandles.time",
+              "nativeQueryRef": "time",
+              "active": true,
+              "displayName": "time"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseCandles"
+                    }
+                  },
+                  "Property": "Observed close deviation"
+                }
+              },
+              "queryRef": "CaseCandles.Observed close deviation",
+              "nativeQueryRef": "Observed close deviation",
+              "active": true,
+              "displayName": "Observed close deviation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CaseCandles"
+                    }
+                  },
+                  "Property": "Observed hourly low deviation"
+                }
+              },
+              "queryRef": "CaseCandles.Observed hourly low deviation",
+              "nativeQueryRef": "Observed hourly low deviation",
+              "active": true,
+              "displayName": "Observed hourly low deviation"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historical USDC/USD deviation from parity (bps)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173749'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

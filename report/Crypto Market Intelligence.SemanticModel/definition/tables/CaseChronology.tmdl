@@ -1,0 +1,29 @@
+table CaseChronology
+
+	column date
+		dataType: string
+		summarizeBy: none
+		sourceColumn: date
+
+	column event
+		dataType: string
+		summarizeBy: none
+		sourceColumn: event
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	partition CaseChronology = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = if Raw[case_study] = null then {} else Raw[case_study][chronology],
+				Data = Table.FromRecords(Records, {"date", "event", "source"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"date", type text}, {"event", type text}, {"source", type text}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

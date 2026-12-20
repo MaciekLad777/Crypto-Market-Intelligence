@@ -19,6 +19,7 @@ def fields(text='', number='', integer='', boolean=''):
 TABLES = {
     'Providers': ('Raw[providers]', fields('provider category operator scope capabilities source checked evidence')),
     'Features': ('Raw[features]',fields('provider feature documented_value source checked status')),
+    'ServiceQA': ('Raw[service_qa]',fields('test_id provider environment steps expected actual status source checked')),
     'Registry': ('Raw[latest][registry]', fields('provider operator country status home_country lei registration_date source observed_at')),
     'Costs': ('Raw[latest][fee_scenarios]',fields('provider stage status checked observed_at source scope','documented_fee_pln fee_pct','input_pln')),
     'StablecoinBooks': ('List.Select(Raw[latest][observations], each _[kind] = "stablecoin_book")',fields('provider asset quote status observed_at source','input_eur roundtrip_spread_cost_pln roundtrip_spread_bps modeled_net_eur','input_pln')),
@@ -32,6 +33,9 @@ TABLES = {
     'OnChain': ('List.Select(Raw[latest][observations], each _[kind] = "onchain")',fields('chain asset end_time example_tx source evidence_sha256','token_volume top10_transfer_share','start_block end_block transfer_count distinct_addresses')),
     'DeFi': ('List.Select(Raw[latest][observations], each _[kind] = "defi")',fields('protocol category project_url source','tvl_change_1d tvl_change_7d tvl_change_1m','chain_count')),
     'FX': ('List.Select(Raw[latest][observations], each _[kind] = "fx")',fields('currency effective_date source','pln_per_unit')),
+    'CaseCandles': ('if Raw[case_study] = null then {} else Raw[case_study][candles]',fields('time','close_deviation_bps low_deviation_bps volume_vs_window_median')),
+    'CaseWindows': ('if Raw[case_study] = null then {} else Raw[case_study][windows]',fields('target end_time example_transaction response_sha256','gross_usdc mint_usdc burn_usdc top10_share','start_block end_block transfers distinct_addresses')),
+    'CaseChronology': ('if Raw[case_study] = null then {} else Raw[case_study][chronology]',fields('date event source')),
 }
 MEASURES = {
     'Providers': {'Research services':('COUNTROWS(Providers)','0')},
@@ -42,6 +46,7 @@ MEASURES = {
     'MarketHistory': {'Thirty day return':('AVERAGE(MarketHistory[return_30d])','0.00%'), 'Thirty day volatility':('AVERAGE(MarketHistory[annualized_volatility_30d])','0.00%')},
     'Funding': {'Mean settled funding':('AVERAGE(Funding[settled_funding_rate])','0.0000%')},
     'DeFi': {'Seven day TVL change':('AVERAGE(DeFi[tvl_change_7d])','0.00')},
+    'CaseCandles': {'Observed close deviation':('AVERAGE(CaseCandles[close_deviation_bps])','0.00'), 'Observed hourly low deviation':('MIN(CaseCandles[low_deviation_bps])','0.00')},
 }
 
 
@@ -109,6 +114,7 @@ PAGES = [
  ('Market liquidity','USD and USDT books remain distinct; statistics use completed candles.'),
  ('Settled funding','Historical settlements, never future rates.'),
  ('On-chain and DeFi','Finalized USDC transfer sample and observed protocol changes.'),
+ ('USDC depeg case study','Historical March 2023 observations, documented chronology and matched Ethereum block samples.'),
  ('Evidence','Read-only endpoint checks, dates and source records.'),
 ]
 
@@ -179,8 +185,13 @@ def build():
     chart(p,'DeFi','protocol','Seven day TVL change',(32,524,690,496),'7-day change in reported TVL (%)')
     grid(p,'DeFi',['protocol','category','chain_count','tvl_change_1d','tvl_change_7d','tvl_change_1m','source'],(746,524,1142,496),'DeFi protocol observations')
     p=PAGES[7][0]
+    visual(p,'case price chart','lineChart',(32,160,1856,430),{'Category':[projection('CaseCandles','time')],'Y':[projection('CaseCandles','Observed close deviation',True),projection('CaseCandles','Observed hourly low deviation',True)]},title='Historical USDC/USD deviation from parity (bps)')
+    grid(p,'CaseChronology',['date','event','source'],(32,620,905,400),'Documented event chronology')
+    grid(p,'CaseWindows',['end_time','start_block','end_block','transfers','gross_usdc','example_transaction'],(960,620,928,400),'Matched Ethereum transfer samples')
+    p=PAGES[8][0]
     slicer(p,'Checks','status',(1550,16,320,100))
-    grid(p,'Checks',['provider','kind','observed_at','http','status','elapsed_ms','records','error','source','sha256'],(32,160,1856,860),'API and research test evidence')
+    grid(p,'Checks',['provider','kind','observed_at','http','status','elapsed_ms','records','error','source','sha256'],(32,160,1856,410),'API and research test evidence')
+    grid(p,'ServiceQA',['test_id','provider','environment','steps','expected','actual','status','source'],(32,600,1856,420),'Public browser QA cases')
 
 
 if __name__=='__main__':

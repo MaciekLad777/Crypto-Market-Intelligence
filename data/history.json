@@ -4409,11 +4409,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:44:22+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -4421,11 +4422,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:44:22+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -4433,11 +4435,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:44:22+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -8964,11 +8967,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:48:01+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -8976,11 +8980,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:48:01+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -8988,11 +8993,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:48:01+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -14333,11 +14339,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:55:40+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -14345,11 +14352,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:55:40+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -14357,11 +14365,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:55:40+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -19966,11 +19975,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:58:07+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -19978,11 +19988,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:58:07+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -19990,11 +20001,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T00:58:07+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -25599,11 +25611,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:03:24+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -25611,11 +25624,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:03:24+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -25623,11 +25637,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:03:24+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -31209,11 +31224,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:04:56+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -31221,11 +31237,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:04:56+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -31233,11 +31250,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:04:56+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -36920,11 +36938,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:06:23+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -36932,11 +36951,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:06:23+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -36944,11 +36964,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:06:23+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -42633,11 +42654,12 @@
         "input_pln": 100,
         "documented_fee_pln": 22.235,
         "fee_pct": 22.235,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:11:06+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -42645,11 +42667,12 @@
         "input_pln": 1000,
         "documented_fee_pln": 22.235,
         "fee_pct": 2.2234999999999996,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:11:06+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",
@@ -42657,11 +42680,12 @@
         "input_pln": 5000,
         "documented_fee_pln": 50.0,
         "fee_pct": 1.0,
-        "status": "component estimate only",
+        "status": "superseded: corrected fee floor",
         "checked": "2026-12-20",
         "observed_at": "2026-12-20T01:11:06+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product",
+        "correction_source": "https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md"
       },
       {
         "provider": "Kanga Exchange",

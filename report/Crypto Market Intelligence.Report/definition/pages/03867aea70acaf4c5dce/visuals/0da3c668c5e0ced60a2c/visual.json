@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0da3c668c5e0ced60a2c",
+  "position": {
+    "x": 32,
+    "y": 600,
+    "width": 1856,
+    "height": 420,
+    "z": 0,
+    "tabOrder": 6032
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "test_id"
+                }
+              },
+              "queryRef": "ServiceQA.test_id",
+              "nativeQueryRef": "test_id",
+              "active": true,
+              "displayName": "Test id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "provider"
+                }
+              },
+              "queryRef": "ServiceQA.provider",
+              "nativeQueryRef": "provider",
+              "active": true,
+              "displayName": "provider"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "environment"
+                }
+              },
+              "queryRef": "ServiceQA.environment",
+              "nativeQueryRef": "environment",
+              "active": true,
+              "displayName": "environment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "steps"
+                }
+              },
+              "queryRef": "ServiceQA.steps",
+              "nativeQueryRef": "steps",
+              "active": true,
+              "displayName": "steps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "expected"
+                }
+              },
+              "queryRef": "ServiceQA.expected",
+              "nativeQueryRef": "expected",
+              "active": true,
+              "displayName": "expected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "actual"
+                }
+              },
+              "queryRef": "ServiceQA.actual",
+              "nativeQueryRef": "actual",
+              "active": true,
+              "displayName": "actual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "ServiceQA.status",
+              "nativeQueryRef": "status",
+              "active": true,
+              "displayName": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceQA"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "ServiceQA.source",
+              "nativeQueryRef": "source",
+              "active": true,
+              "displayName": "source"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Public browser QA cases'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173749'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+table CaseCandles
+
+	measure 'Observed close deviation' = AVERAGE(CaseCandles[close_deviation_bps])
+		formatString: 0.00
+
+	measure 'Observed hourly low deviation' = MIN(CaseCandles[low_deviation_bps])
+		formatString: 0.00
+
+	column time
+		dataType: string
+		summarizeBy: none
+		sourceColumn: time
+
+	column close_deviation_bps
+		dataType: double
+		summarizeBy: none
+		sourceColumn: close_deviation_bps
+		formatString: #,0.0000
+
+	column low_deviation_bps
+		dataType: double
+		summarizeBy: none
+		sourceColumn: low_deviation_bps
+		formatString: #,0.0000
+
+	column volume_vs_window_median
+		dataType: double
+		summarizeBy: none
+		sourceColumn: volume_vs_window_median
+		formatString: #,0.0000
+
+	partition CaseCandles = m
+		mode: import
+		source =
+			let
+				Raw = Json.Document(Web.Contents("https://raw.githubusercontent.com/MaciekLad777/Crypto-Market-Intelligence/main/docs/data.json")),
+				Records = if Raw[case_study] = null then {} else Raw[case_study][candles],
+				Data = Table.FromRecords(Records, {"time", "close_deviation_bps", "low_deviation_bps", "volume_vs_window_median"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Data, {{"time", type text}, {"close_deviation_bps", type number}, {"low_deviation_bps", type number}, {"volume_vs_window_median", type number}}, "en-US")
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

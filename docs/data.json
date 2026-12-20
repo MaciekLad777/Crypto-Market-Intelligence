@@ -5248,7 +5248,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
         "scope": "Eligible EEA account; bank fees may apply"
       },
@@ -5260,7 +5260,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
         "scope": "Eligible EEA account; bank fees may apply"
       },
@@ -5272,7 +5272,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
         "scope": "Eligible EEA account; bank fees may apply"
       },
@@ -5284,7 +5284,7 @@
         "fee_pct": null,
         "status": "below published minimum",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "EEA app withdrawal minimum EUR 80"
       },
@@ -5296,7 +5296,7 @@
         "fee_pct": 0.44470000000000004,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "EEA app withdrawal minimum EUR 80"
       },
@@ -5308,7 +5308,7 @@
         "fee_pct": 0.08894,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "EEA app withdrawal minimum EUR 80"
       },
@@ -5320,7 +5320,7 @@
         "fee_pct": 0.8,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "EEA app; spread and specific asset not established here"
       },
@@ -5332,7 +5332,7 @@
         "fee_pct": 0.8,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "EEA app; spread and specific asset not established here"
       },
@@ -5344,7 +5344,7 @@
         "fee_pct": 0.8,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "EEA app; spread and specific asset not established here"
       },
@@ -5356,7 +5356,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "Provider fee only"
       },
@@ -5368,7 +5368,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "Provider fee only"
       },
@@ -5380,7 +5380,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
         "scope": "Provider fee only"
       },
@@ -5392,7 +5392,7 @@
         "fee_pct": 24.538500000000003,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.bybit.eu/en-EU/learn/essential-guides/bybit-trading-fees",
         "scope": "Published learning article; current account quote can differ"
       },
@@ -5404,7 +5404,7 @@
         "fee_pct": 2.52585,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.bybit.eu/en-EU/learn/essential-guides/bybit-trading-fees",
         "scope": "Published learning article; current account quote can differ"
       },
@@ -5416,7 +5416,7 @@
         "fee_pct": 0.56917,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.bybit.eu/en-EU/learn/essential-guides/bybit-trading-fees",
         "scope": "Published learning article; current account quote can differ"
       },
@@ -5428,7 +5428,7 @@
         "fee_pct": null,
         "status": "account quote required",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.bybit.eu/en-EU/help-center/article/Bybit-Fees-You-Need-to-Know",
         "scope": "Asset and network dependent; account withdrawal screen required"
       },
@@ -5440,7 +5440,7 @@
         "fee_pct": null,
         "status": "account quote required",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.bybit.eu/en-EU/help-center/article/Bybit-Fees-You-Need-to-Know",
         "scope": "Asset and network dependent; account withdrawal screen required"
       },
@@ -5452,7 +5452,7 @@
         "fee_pct": null,
         "status": "account quote required",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://www.bybit.eu/en-EU/help-center/article/Bybit-Fees-You-Need-to-Know",
         "scope": "Asset and network dependent; account withdrawal screen required"
       },
@@ -5460,25 +5460,25 @@
         "provider": "Kanga Exchange",
         "stage": "EUR withdrawal",
         "input_pln": 100,
-        "documented_fee_pln": 22.235,
-        "fee_pct": 22.235,
+        "documented_fee_pln": 4.447,
+        "fee_pct": 4.447,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product; public desktop UI recheck confirmed EUR 1 minimum"
       },
       {
         "provider": "Kanga Exchange",
         "stage": "EUR withdrawal",
         "input_pln": 1000,
-        "documented_fee_pln": 22.235,
-        "fee_pct": 2.2234999999999996,
+        "documented_fee_pln": 10.0,
+        "fee_pct": 1.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product; public desktop UI recheck confirmed EUR 1 minimum"
       },
       {
         "provider": "Kanga Exchange",
@@ -5488,9 +5488,9 @@
         "fee_pct": 1.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
-        "scope": "Published schedule, particular product"
+        "scope": "Published schedule, particular product; public desktop UI recheck confirmed EUR 1 minimum"
       },
       {
         "provider": "Kanga Exchange",
@@ -5500,7 +5500,7 @@
         "fee_pct": 5.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
         "scope": "Published schedule, particular product"
       },
@@ -5512,7 +5512,7 @@
         "fee_pct": 0.5,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
         "scope": "Published schedule, particular product"
       },
@@ -5524,7 +5524,7 @@
         "fee_pct": 0.5,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
         "scope": "Published schedule, particular product"
       },
@@ -5536,7 +5536,7 @@
         "fee_pct": 5.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
         "scope": "Published schedule, particular product"
       },
@@ -5548,7 +5548,7 @@
         "fee_pct": 1.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
         "scope": "Published schedule, particular product"
       },
@@ -5560,7 +5560,7 @@
         "fee_pct": 1.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://trade.kangaexchange.eu/fees/",
         "scope": "Published schedule, particular product"
       },
@@ -5572,7 +5572,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://support.kraken.com/articles/360000381846-cash-deposit-options-fees-minimums-and-processing-times-?74e29fd5_page=2",
         "scope": "Bank Frick method, geographical eligibility may affect method availability"
       },
@@ -5584,7 +5584,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://support.kraken.com/articles/360000381846-cash-deposit-options-fees-minimums-and-processing-times-?74e29fd5_page=2",
         "scope": "Bank Frick method, geographical eligibility may affect method availability"
       },
@@ -5596,7 +5596,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://support.kraken.com/articles/360000381846-cash-deposit-options-fees-minimums-and-processing-times-?74e29fd5_page=2",
         "scope": "Bank Frick method, geographical eligibility may affect method availability"
       },
@@ -5608,7 +5608,7 @@
         "fee_pct": null,
         "status": "account quote required",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
         "scope": "Price, spread and fees depend on order and jurisdiction; account preview required"
       },
@@ -5620,7 +5620,7 @@
         "fee_pct": null,
         "status": "account quote required",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
         "scope": "Price, spread and fees depend on order and jurisdiction; account preview required"
       },
@@ -5632,7 +5632,7 @@
         "fee_pct": null,
         "status": "account quote required",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
         "scope": "Price, spread and fees depend on order and jurisdiction; account preview required"
       },
@@ -5644,7 +5644,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.revolut.com/en-PL/help/wealth/cryptocurrencies/getting-cryptocurrency-exposure/how-much-does-it-cost-to-buy-or-sell-cryptocurrency/",
         "scope": "No separate crypto fee declared; variable exchange rate/spread excluded"
       },
@@ -5656,7 +5656,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.revolut.com/en-PL/help/wealth/cryptocurrencies/getting-cryptocurrency-exposure/how-much-does-it-cost-to-buy-or-sell-cryptocurrency/",
         "scope": "No separate crypto fee declared; variable exchange rate/spread excluded"
       },
@@ -5668,7 +5668,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://help.revolut.com/en-PL/help/wealth/cryptocurrencies/getting-cryptocurrency-exposure/how-much-does-it-cost-to-buy-or-sell-cryptocurrency/",
         "scope": "No separate crypto fee declared; variable exchange rate/spread excluded"
       },
@@ -5680,7 +5680,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://bisonapp.com/en/costs/",
         "scope": "Provider fee schedule; account eligibility and bank charges require confirmation"
       },
@@ -5692,7 +5692,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://bisonapp.com/en/costs/",
         "scope": "Provider fee schedule; account eligibility and bank charges require confirmation"
       },
@@ -5704,7 +5704,7 @@
         "fee_pct": 0.0,
         "status": "component estimate only",
         "checked": "2026-12-20",
-        "observed_at": "2026-12-20T01:11:06+00:00",
+        "observed_at": "2026-12-20T01:17:17+00:00",
         "source": "https://bisonapp.com/en/costs/",
         "scope": "Provider fee schedule; account eligibility and bank charges require confirmation"
       }
@@ -14270,9 +14270,9 @@
       "percent": 1,
       "flat": 0,
       "minimum": null,
-      "min_fee": 5,
+      "min_fee": 1,
       "max_fee": 99,
-      "scope": "Published schedule, particular product",
+      "scope": "Published schedule, particular product; public desktop UI recheck confirmed EUR 1 minimum",
       "source": "https://trade.kangaexchange.eu/fees/",
       "checked": "2026-12-20",
       "status": "documented"
@@ -15338,5 +15338,370 @@
       }
     ],
     "limitation": "Hourly single-venue trade candles and three matched 20-block samples. These are historical descriptive observations: sample block flows do not measure total market flow, transfers may repeat and public addresses are not people. No attacker or causal attribution. No historical order book was available in this study."
-  }
+  },
+  "service_qa": [
+    {
+      "test_id": "KANGA-01",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Open public fee page",
+      "expected": "Fee schedule accessible without login",
+      "actual": "Table of fees loaded in Polish; no login required",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-02",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Inspect PLN deposit row",
+      "expected": "Rate, minimum and maximum visible",
+      "actual": "0.5%, PLN 5 minimum, PLN 999 maximum",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-03",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Inspect PLN withdrawal row",
+      "expected": "Rate and fee bounds visible",
+      "actual": "1%, PLN 5 minimum, PLN 999 maximum",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-04",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Inspect EUR withdrawal row",
+      "expected": "Rate and fee bounds visible",
+      "actual": "1%, EUR 1 minimum and EUR 99 maximum; corrected earlier minimum transcription",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-05",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Inspect exchange fee table",
+      "expected": "Market-specific values visible",
+      "actual": "Table headers appeared but no market rows were shown in logged-out view",
+      "status": "incomplete",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-06",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Inspect single-exchange limit table",
+      "expected": "Asset-specific amount bounds visible",
+      "actual": "Table headers appeared but no asset rows were shown in logged-out view",
+      "status": "incomplete",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-07",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Inspect quote validity information",
+      "expected": "Validity duration visible",
+      "actual": "Thirty-second binding offer duration displayed; no quote submitted",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-08",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Open cookie settings and reject optional cookies",
+      "expected": "Consent controls accessible",
+      "actual": "Necessary and optional performance switches shown; reject-all dismissed dialog",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-09",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Switch Polish to English, verify data, restore Polish",
+      "expected": "Translated view and consistent numeric fee values",
+      "actual": "English heading and matching EUR/PLN rates shown; Polish restored",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "KANGA-10",
+      "provider": "Kanga Exchange",
+      "environment": "Desktop browser",
+      "steps": "Inspect logged-out legal navigation",
+      "expected": "Terms, privacy and complaint links visible",
+      "actual": "All three links present in footer",
+      "status": "passed",
+      "source": "https://trade.kangaexchange.eu/fees/",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "OKX-01",
+      "provider": "OKX Europe",
+      "environment": "Desktop browser",
+      "steps": "Open public SEPA withdrawal instructions",
+      "expected": "Current dated article accessible",
+      "actual": "Article displayed updated 17 December 2026",
+      "status": "passed",
+      "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "OKX-02",
+      "provider": "OKX Europe",
+      "environment": "Desktop browser",
+      "steps": "Inspect regional scope",
+      "expected": "Eligibility constraints visible",
+      "actual": "European/EEA customer scope and verification conditions documented",
+      "status": "passed",
+      "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "OKX-03",
+      "provider": "OKX Europe",
+      "environment": "Desktop browser",
+      "steps": "Inspect fee disclosure",
+      "expected": "Provider fee and bank-fee caveat visible",
+      "actual": "Provider says zero SEPA withdrawal fee; bank may charge fees",
+      "status": "passed",
+      "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "OKX-04",
+      "provider": "OKX Europe",
+      "environment": "Desktop browser",
+      "steps": "Inspect desktop and mobile instructions",
+      "expected": "Separate workflow descriptions available",
+      "actual": "Web and app steps both visible; no account or app test was performed",
+      "status": "passed",
+      "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "OKX-05",
+      "provider": "OKX Europe",
+      "environment": "Desktop browser",
+      "steps": "Follow the article Withdraw link",
+      "expected": "Account gate reached without executing withdrawal",
+      "actual": "Redirected to Log in screen, with Next disabled until credentials; stopped at gate",
+      "status": "blocked",
+      "source": "https://www.okx.com/en-eu/help/how-do-i-withdraw-eur-with-sepa-bank-transfer",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CB-01",
+      "provider": "Coinbase",
+      "environment": "Desktop browser",
+      "steps": "Open public fee disclosure",
+      "expected": "Article visible without login",
+      "actual": "Article displayed a qualification that not all disclosed fees apply in every region",
+      "status": "passed",
+      "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CB-02",
+      "provider": "Coinbase",
+      "environment": "Desktop browser",
+      "steps": "Expand Trading fees and spread",
+      "expected": "Accordion expands with detailed fee information",
+      "actual": "Trading fee and spread section opened and displayed explanations",
+      "status": "passed",
+      "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CB-03",
+      "provider": "Coinbase",
+      "environment": "Desktop browser",
+      "steps": "Inspect order-preview description",
+      "expected": "Fee and spread timing documented",
+      "actual": "Disclosed pre-submission preview; amount depends on payment method and geography",
+      "status": "passed",
+      "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CB-04",
+      "provider": "Coinbase",
+      "environment": "Desktop browser",
+      "steps": "Expand Processing fees",
+      "expected": "Network/token-specific disclosures accessible",
+      "actual": "Lightning, USDT and USDC fee sections displayed, with applicable scope qualification",
+      "status": "passed",
+      "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CB-05",
+      "provider": "Coinbase",
+      "environment": "Desktop browser",
+      "steps": "Inspect Coinbase Advanced description",
+      "expected": "Simple trade and order-book distinctions stated",
+      "actual": "Advanced order-book interaction described separately from simple spread-inclusive pricing",
+      "status": "passed",
+      "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CDC-01",
+      "provider": "Crypto.com",
+      "environment": "Desktop browser",
+      "steps": "Open EEA fee information",
+      "expected": "Region and document date identified",
+      "actual": "EEA fees and limits page loaded, dated 19 May 2026",
+      "status": "passed",
+      "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CDC-02",
+      "provider": "Crypto.com",
+      "environment": "Desktop browser",
+      "steps": "Expand Buy Crypto section",
+      "expected": "Purchase method fees visible",
+      "actual": "Cash/crypto and crypto/crypto 0.8%; card up to 4%",
+      "status": "passed",
+      "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CDC-03",
+      "provider": "Crypto.com",
+      "environment": "Desktop browser",
+      "steps": "Expand Deposit Fiat section",
+      "expected": "Bank transfer fee visible",
+      "actual": "Bank transfer 0.00% provider fee",
+      "status": "passed",
+      "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CDC-04",
+      "provider": "Crypto.com",
+      "environment": "Desktop browser",
+      "steps": "Expand Withdraw via Bank Transfer",
+      "expected": "EUR SEPA fee visible",
+      "actual": "EUR 1.00 withdrawal fee displayed",
+      "status": "passed",
+      "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CDC-05",
+      "provider": "Crypto.com",
+      "environment": "Desktop browser",
+      "steps": "Expand Withdraw Fiat limits",
+      "expected": "Minimum and maximum amounts visible",
+      "actual": "EUR 80 minimum; daily and monthly maxima visible",
+      "status": "passed",
+      "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "CDC-06",
+      "provider": "Crypto.com",
+      "environment": "Responsive browser viewport 390x844",
+      "steps": "Switch to mobile-width viewport; inspect heading and document width",
+      "expected": "Heading remains visible; no full-page horizontal overflow",
+      "actual": "Width 390px, document scroll width 375px; fee article heading present. Browser viewport only, not a physical phone.",
+      "status": "passed",
+      "source": "https://help.crypto.com/en/articles/10981986-fees-limits-eea",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "BYBIT-01",
+      "provider": "Bybit EU",
+      "environment": "Desktop browser",
+      "steps": "Open EU fee information",
+      "expected": "Public article with current scope and date",
+      "actual": "EU fee article visible, last update 25 May 2026",
+      "status": "passed",
+      "source": "https://www.bybit.eu/en-EU/help-center/article/Bybit-Fees-You-Need-to-Know",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "BYBIT-02",
+      "provider": "Bybit EU",
+      "environment": "Desktop browser",
+      "steps": "Inspect external withdrawal section",
+      "expected": "Coin and chain-dependent fees explained",
+      "actual": "Network withdrawal fee and minimum disclosed as account-window values; internal transfers described separately",
+      "status": "passed",
+      "source": "https://www.bybit.eu/en-EU/help-center/article/Bybit-Fees-You-Need-to-Know",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "BYBIT-03",
+      "provider": "Bybit EU",
+      "environment": "Desktop browser",
+      "steps": "Inspect fiat deposit section",
+      "expected": "Method eligibility and regional scope identified",
+      "actual": "Residence-dependent methods, account fee page linked",
+      "status": "passed",
+      "source": "https://www.bybit.eu/en-EU/help-center/article/Bybit-Fees-You-Need-to-Know",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "BYBIT-04",
+      "provider": "Bybit EU",
+      "environment": "Desktop browser",
+      "steps": "Follow Fiat Deposit page link",
+      "expected": "Public form or clear account requirement",
+      "actual": "Top up PLN form loaded in logged-out state",
+      "status": "passed",
+      "source": "https://www.bybit.eu/en-EU/fiat/trade/deposit/home",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "BYBIT-05",
+      "provider": "Bybit EU",
+      "environment": "Desktop browser",
+      "steps": "Inspect BLIK and ZEN method states",
+      "expected": "Payment method availability explained",
+      "actual": "BLIK displayed an identity-verification requirement; ZEN.COM displayed currently unavailable notice",
+      "status": "passed",
+      "source": "https://www.bybit.eu/en-EU/fiat/trade/deposit/home",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "BYBIT-06",
+      "provider": "Bybit EU",
+      "environment": "Desktop browser",
+      "steps": "Change PLN 500 to PLN 1,000 without submitting; restore input",
+      "expected": "Amount updates; quote or access prerequisite visible",
+      "actual": "Formatted amount changed to 1,000; BLIK still gated and ZEN unavailable; no fee quote without login. Input restored.",
+      "status": "blocked",
+      "source": "https://www.bybit.eu/en-EU/fiat/trade/deposit/home",
+      "checked": "2026-12-20"
+    },
+    {
+      "test_id": "BYBIT-07",
+      "provider": "Bybit EU",
+      "environment": "Responsive browser viewport 390x844",
+      "steps": "Check document width after setting mobile-sized viewport",
+      "expected": "No horizontal document overflow",
+      "actual": "Measured 1127px document width at 390px viewport; potential desktop-layout overflow in responsive simulation. Real mobile device and mobile user agent not tested.",
+      "status": "failed",
+      "source": "https://www.bybit.eu/en-EU/fiat/trade/deposit/home",
+      "checked": "2026-12-20"
+    }
+  ]
 }

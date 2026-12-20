@@ -428,6 +428,7 @@ def main():
     research = read_json(ROOT/'research/providers.json', [])
     fees = read_json(ROOT/'research/fees.json', [])
     features = [dict(provider=r[0],feature=r[1],documented_value=r[2],source=r[3],checked='2026-12-20',status='provider documentation') for r in read_json(ROOT/'research/features.json', [])]
+    service_qa = [dict(test_id=r[0],provider=r[1],environment=r[2],steps=r[3],expected=r[4],actual=r[5],status=r[6],source=r[7],checked='2026-12-20') for r in read_json(ROOT/'research/service_qa.json', [])]
     try:
         reg = registry(research)
     except (ValueError, KeyError, TypeError, OSError, urllib.error.URLError) as error:
@@ -448,9 +449,14 @@ def main():
             h.update(environment='github_actions' if h['run'] in INITIAL_CLOUD_RUNS else 'local', trigger='push' if h['run'] in INITIAL_CLOUD_RUNS else 'local')
             for record in h['checks']+h['observations']+h['price_quality']:
                 record['environment']=h['environment']
+        if h['run']<='2026-12-20T01:11:06+00:00':
+            for record in h.get('fee_scenarios',[]):
+                if record['provider']=='Kanga Exchange' and record['stage']=='EUR withdrawal':
+                    record['status']='superseded: corrected fee floor'
+                    record['correction_source']='https://github.com/MaciekLad777/Crypto-Market-Intelligence/blob/main/research/corrections.md'
     history = [h for h in history if h['run'] != RUN][-119:] + [entry]
     atomic_json(ROOT/'data/history.json', history)
-    atomic_json(ROOT/'docs/data.json', dict(latest=entry, history=[dict(run=h['run'], environment=h['environment'], trigger=h['trigger'], checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees, features=features, case_study=read_json(ROOT/'research/case_study.json',None)))
+    atomic_json(ROOT/'docs/data.json', dict(latest=entry, history=[dict(run=h['run'], environment=h['environment'], trigger=h['trigger'], checks=h['checks'], price_quality=h['price_quality']) for h in history], providers=research, fees=fees, features=features, service_qa=service_qa, case_study=read_json(ROOT/'research/case_study.json',None)))
     print(f'{RUN}: {sum(c["status"]=="passed" for c in checks)}/{len(checks)} checks passed; {len(results)} observations; {len(quality)} aggregate comparisons')
 
 
