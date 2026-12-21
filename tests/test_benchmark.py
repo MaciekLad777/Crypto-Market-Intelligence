@@ -22,10 +22,12 @@ class BenchmarkReliability(unittest.TestCase):
         self.assertFalse(should_collect(data,'schedule',first+timedelta(minutes=20)))
         self.assertTrue(should_collect(data,'schedule',START+SLOT))
         self.assertTrue(should_collect(data,'workflow_dispatch',first+timedelta(minutes=20)))
-        # Once the formal window ends, retain the original six-hour operational cadence.
+        # A missed hour extends the benchmark until the sample target is reached.
         after=END+timedelta(hours=3)
-        self.assertFalse(should_collect([sample(after)],'schedule',after+timedelta(hours=1)))
-        self.assertTrue(should_collect([sample(after)],'schedule',after+timedelta(hours=6)))
+        self.assertTrue(should_collect([sample(after)],'schedule',after+timedelta(hours=1)))
+        completed=[sample(START+i*SLOT) for i in range(TOTAL)]
+        self.assertFalse(should_collect(completed+[sample(after)],'schedule',after+timedelta(hours=1)))
+        self.assertTrue(should_collect(completed+[sample(after)],'schedule',after+timedelta(hours=6)))
 
     def test_window_counts_distinct_slots_and_keeps_failures(self):
         a=sample(START+timedelta(minutes=24),failed=True)
@@ -38,9 +40,16 @@ class BenchmarkReliability(unittest.TestCase):
         self.assertEqual(report['observed_requests'],2*REQUESTS)
         self.assertEqual(report['slots'][0]['passed'],0)
         self.assertEqual(report['expected_requests'],TOTAL*REQUESTS)
-        self.assertEqual(len(selected_entries([sample(END)])),0)
+        self.assertEqual(len(selected_entries([sample(END)])),1)
+        self.assertFalse(report['completed'])
+        self.assertEqual(report['window_end'],(END+SLOT).isoformat())
         later=[sample(END+SLOT*i) for i in range(125)]
         self.assertIn(a,retain_history([a]+later[:-1],later[-1]))
+        self.assertEqual(len(selected_entries([a]+later)),TOTAL)
+        final=summary([a]+later,END+126*SLOT)
+        self.assertTrue(final['completed'])
+        self.assertEqual(final['observed_requests'],TOTAL*REQUESTS)
+        self.assertEqual(final['window_end'],(END+(TOTAL-1)*SLOT).isoformat())
         legacy=sample(START+timedelta(minutes=14));legacy['benchmark_slot']=(START-timedelta(hours=3)).isoformat()
         retained=retain_history([legacy],sample(START+SLOT))
         self.assertEqual(retained[0]['benchmark_slot'],START.isoformat())

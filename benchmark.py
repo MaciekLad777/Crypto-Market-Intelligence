@@ -1,4 +1,4 @@
-"""Track one cloud collection per hourly benchmark slot; keep failures visible."""
+"""Collect 72 distinct hourly cloud samples; keep elapsed gaps and failures visible."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import hashlib
@@ -46,22 +46,25 @@ def qualified(entry):
 
 
 def selected_entries(history):
-    """One qualified observation per slot, including complete all-failure samples."""
+    """First 72 qualified hourly observations, including complete all-failure samples."""
     chosen = {}
     for entry in sorted(history, key=lambda x:x['run']):
         if qualified(entry):
             slot = slot_start(utc(entry['run']))
-            if START <= slot < END:
+            if START <= slot:
                 chosen.setdefault(slot, entry)
+                if len(chosen) == TOTAL:
+                    break
     return chosen
 
 
 def should_collect(history, event, now):
     if event != 'schedule':
         return True
+    benchmark_active = now >= START and len(selected_entries(history)) < TOTAL
     def collection_slot(dt):
         hour=slot_start(dt)
-        if START <= hour < END:
+        if benchmark_active:
             return hour
         return hour.replace(hour=hour.hour // 6 * 6)
     slot = collection_slot(now)
@@ -89,8 +92,15 @@ def p95(values):
 
 def summary(history, now):
     selected = selected_entries(history)
+    complete_benchmark = len(selected) == TOTAL
+    current = max(START, slot_start(now))
+    if complete_benchmark:
+        window_end = max(selected) + SLOT
+    else:
+        next_slot = current + SLOT if current in selected else current
+        window_end = max(END, next_slot + (TOTAL - len(selected))*SLOT)
     slots = []
-    for i in range(TOTAL):
+    for i in range((window_end-START)//SLOT):
         start = START + i*SLOT
         observed = selected.get(start)
         status = 'collected' if observed else 'missing' if start+SLOT <= now else 'open' if start <= now else 'upcoming'
@@ -122,7 +132,9 @@ def summary(history, now):
         price_summary.append(dict(provider=provider,asset=asset,observations=len(rows),
             valid_timestamp_count=len(age),p50_age_seconds=statistics.median(age) if age else None,p95_age_seconds=p95(age),
             p50_abs_deviation_bps=statistics.median(deviation) if deviation else None,p95_abs_deviation_bps=p95(deviation)))
-    return dict(protocol_version=PROTOCOL,window_start=START.isoformat(),window_end=END.isoformat(),
+    return dict(protocol_version=PROTOCOL,window_start=START.isoformat(),window_end=window_end.isoformat(),
+                original_window_end=END.isoformat(), completed=complete_benchmark,
+                window_end_is_estimate=not complete_benchmark,
                 as_of=now.isoformat(),slot_hours=int(SLOT.total_seconds()/3600),planned_slots=TOTAL,collected_slots=len(selected),
                 missing_elapsed_slots=sum(s['status']=='missing' for s in slots),
                 expected_requests=TOTAL*REQUESTS,observed_requests=sum(s['requests'] for s in slots),
@@ -132,7 +144,8 @@ def summary(history, now):
 if __name__ == '__main__':
     history=json.loads((ROOT/'data/history.json').read_text(encoding='utf-8'))
     if len(sys.argv)>1 and sys.argv[1]=='gate':
-        collect=should_collect(history,os.getenv('GITHUB_EVENT_NAME','local'),datetime.now(timezone.utc))
+        event = 'schedule' if os.getenv('BENCHMARK_DRIVER') == 'true' else os.getenv('GITHUB_EVENT_NAME','local')
+        collect=should_collect(history,event,datetime.now(timezone.utc))
         print(f'collect={str(collect).lower()}')
         if os.getenv('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as stream:
