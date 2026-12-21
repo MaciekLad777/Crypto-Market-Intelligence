@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Formal cloud benchmark: selected hourly samples only. Provider differences reflect endpoint mix and runner restrictions; observations are not long-term uptime.",
+                    "value": "Formal benchmark targets 72 observed hourly samples. Missed hours remain recorded; provider differences also reflect endpoint mix and runner restrictions.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "fontFamily": "Segoe UI",
-                      "color": "#506478"
+                      "color": "#A8BBD0"
                     }
                   }
                 ]
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EFF5'"
+                      "Value": "'#0D1928'"
                     }
                   }
                 }
@@ -71,7 +71,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -80,7 +80,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EFF5'"
+                      "Value": "'#2B4056'"
                     }
                   }
                 }
@@ -89,7 +89,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9451b9ed30e924698191",
   "position": {
     "x": 712,
     "y": 874,
-    "z": 0,
-    "height": 136,
     "width": 624,
+    "height": 136,
+    "z": 0,
     "tabOrder": 9452
   },
   "visual": {
@@ -89,7 +89,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#12243A'"
+                      "Value": "'#23374D'"
                     }
                   }
                 }
@@ -100,9 +100,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#A8BBD0'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             },
@@ -130,21 +137,21 @@
             "columnAdjustment": {
               "expr": {
                 "Literal": {
-                  "Value": "'fitToContent'"
+                  "Value": "'fixedWidth'"
                 }
               }
             },
-            "autoSizeColumnWidth": {
+            "customColumnWidth": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "defaultColumnWidth": {
+            "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "false"
                 }
               }
             }
@@ -159,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17324D'"
+                      "Value": "'#EAF2F9'"
                     }
                   }
                 }
@@ -170,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#172739'"
                     }
                   }
                 }
@@ -181,7 +188,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17324D'"
+                      "Value": "'#EAF2F9'"
                     }
                   }
                 }
@@ -192,7 +199,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F6FA'"
+                      "Value": "'#1C2D40'"
                     }
                   }
                 }
@@ -303,7 +310,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#172739'"
                     }
                   }
                 }
@@ -334,7 +341,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D8E1EA'"
+                      "Value": "'#2B4056'"
                     }
                   }
                 }
@@ -343,7 +350,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
@@ -379,16 +386,23 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17324D'"
+                      "Value": "'#EAF2F9'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "16D"
                 }
               }
             },

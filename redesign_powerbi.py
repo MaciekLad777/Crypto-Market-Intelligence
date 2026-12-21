@@ -1,18 +1,22 @@
 """Build the four-page dashboard layout for the existing CMI semantic model."""
 from pathlib import Path
-import shutil
 import tempfile
 from build_powerbi import REPORT, SCHEMA, ident, js, expression, color, projection
 
-NAVY = '#12243A'
-INK = '#17324D'
-MUTED = '#506478'
-BG = '#E9EFF5'
+NAVY = '#0B1725'
+INK = '#EAF2F9'
+MUTED = '#A8BBD0'
+BG = '#0D1928'
+PANEL = '#172739'
+PANEL_ALT = '#1C2D40'
+HEADER = '#23374D'
+INSIGHT = '#163D41'
 WHITE = '#FFFFFF'
-TEAL = '#007F85'
-BLUE = '#2366AD'
-AMBER = '#B96919'
-LINE = '#D8E1EA'
+TEAL = '#4ED9C1'
+BLUE = '#76ABFA'
+AMBER = '#F2B66A'
+LINE = '#2B4056'
+FONT = 'Segoe UI'
 
 # Retain the identity of the four original pages that these replace.
 PAGES = [('Research overview', 'Market pulse'), ('API quality', 'API benchmark'),
@@ -31,7 +35,7 @@ def label(value):
     return expression("'" + value.replace("'", "''") + "'")
 
 
-def box(root, page, key, kind, xywh, query=None, objects=None, title=None, accent=WHITE, card=False):
+def box(root, page, key, kind, xywh, query=None, objects=None, title=None, accent=PANEL):
     x, y, w, h = xywh
     if key not in ('page-title','footer','live takeaway') and y >= 148:
         scale=(1010-236)/(1010-148)
@@ -43,10 +47,12 @@ def box(root, page, key, kind, xywh, query=None, objects=None, title=None, accen
         v['query'] = {'queryState': {role: {'projections': values} for role, values in query.items()}}
     if objects:
         v['objects'] = objects
+    framed = accent not in (BG, NAVY)
     vco = {'background': prop(show=expression('true'), color=color(accent), transparency=num(0)),
-           'border': prop(show=expression('true'), color=color(LINE if accent == WHITE else accent), radius=num(12), width=num(1))}
+           'border': prop(show=expression('true' if framed else 'false'), color=color(LINE), radius=num(10), width=num(1))}
     if title:
-        vco['title'] = prop(show=expression('true'), text=label(title), fontColor=color(INK), fontSize=num(17), bold=expression('true'))
+        title_color = TEAL if key == 'live takeaway' else MUTED if kind == 'card' else INK
+        vco['title'] = prop(show=expression('true'), text=label(title), fontColor=color(title_color), fontFamily=label(FONT), fontSize=num(16), bold=expression('true'))
     v['visualContainerObjects'] = vco
     js(root/ident(page)/'visuals'/visual_id/'visual.json', {
         '$schema':SCHEMA+'item/report/definition/visualContainer/2.15.0/schema.json',
@@ -54,9 +60,10 @@ def box(root, page, key, kind, xywh, query=None, objects=None, title=None, accen
 
 
 def text_banner(root, page, title, description):
-    paragraphs = [{'textRuns':[{'value':title,'textStyle':{'fontSize':'31pt','fontWeight':'bold','fontFamily':'Segoe UI','color':WHITE}}]},
-                  {'textRuns':[{'value':description,'textStyle':{'fontSize':'17pt','fontFamily':'Segoe UI','color':'#C9D8E8'}}]}]
-    box(root,page,'page-title','textbox',(24,24,1872,108),objects={'general':prop(paragraphs=paragraphs)},accent=NAVY)
+    paragraphs = [{'textRuns':[{'value':'CRYPTO MARKET INTELLIGENCE','textStyle':{'fontSize':'13pt','fontWeight':'bold','fontFamily':FONT,'color':TEAL}}]},
+                  {'textRuns':[{'value':title,'textStyle':{'fontSize':'30pt','fontWeight':'bold','fontFamily':FONT,'color':INK}},
+                               {'value':'    '+description,'textStyle':{'fontSize':'16pt','fontFamily':FONT,'color':MUTED}}]}]
+    box(root,page,'page-title','textbox',(24,20,1872,112),objects={'general':prop(paragraphs=paragraphs)},accent=BG)
 
 
 def metric(root,page,table,measure,title,x,width=452,aggregate=False):
@@ -64,15 +71,15 @@ def metric(root,page,table,measure,title,x,width=452,aggregate=False):
     if aggregate:
         column=p['field']['Column']
         p.update(field={'Aggregation':{'Expression':{'Column':column},'Function':4}},queryRef=f'Max({table}.{measure})',nativeQueryRef=f'Max of {measure}')
-    objects={'labels':prop(fontSize=num(39),bold=expression('true'),color=color(NAVY),labelDisplayUnits=num(1)),
+    objects={'labels':prop(fontFamily=label(FONT),fontSize=num(39),bold=expression('true'),color=color(INK),labelDisplayUnits=num(1)),
              'categoryLabels':prop(show=expression('false'))}
     box(root,page,'metric '+measure,'card',(x,148,width,144),{'Values':[p]},objects,title)
 
 
 def takeaway(root,page,table,measure):
-    objects={'labels':prop(fontSize=num(20),color=color(INK),bold=expression('true')),
+    objects={'labels':prop(fontFamily=label(FONT),fontSize=num(20),color=color(INK),bold=expression('true')),
              'categoryLabels':prop(show=expression('false')),'wordWrap':prop(show=expression('true'))}
-    box(root,page,'live takeaway','card',(24,148,1872,76),{'Values':[projection(table,measure,True)]},objects,'Key takeaway',accent='#DFF1F2')
+    box(root,page,'live takeaway','card',(24,148,1872,76),{'Values':[projection(table,measure,True)]},objects,'Key takeaway',accent=INSIGHT)
 
 
 def chart(root,page,key,table,category,measures,xywh,title,hue=TEAL,kind='clusteredBarChart'):
@@ -82,9 +89,15 @@ def chart(root,page,key,table,category,measures,xywh,title,hue=TEAL,kind='cluste
              'valueAxis':prop(fontSize=num(11),labelColor=color(MUTED),showAxisTitle=expression('false'),gridlineColor=color(LINE)),
              'labels':prop(show=expression('true' if kind!='lineChart' else 'false'),fontSize=num(12),color=color(INK))}
     if kind == 'lineChart':
-        objects.pop('dataPoint')
+        objects['dataPoint'] = prop(defaultColor=color(hue))
+        if len(measures)>1:
+            objects['dataPoint'] += [{'properties':{'fill':color(series_color)},'selector':{'metadata':f'{table}.{measure}'}} for measure,series_color in zip(measures,(BLUE,AMBER))]
         objects['categoryAxis'][0]['properties'].update({'preferredCategoryWidth':num(8),'show':expression('false')})
         objects['legend']=prop(show=expression('true' if len(measures)>1 else 'false'),fontSize=num(12),labelColor=color(MUTED))
+        if measures == ['Pass rate']:
+            objects['valueAxis'][0]['properties'].update({'start':num(0),'end':num(1)})
+        else:
+            objects['valueAxis'][0]['properties']['labelDisplayUnits']=num(1)
     box(root,page,key,kind,xywh,q,objects,title)
 
 
@@ -97,8 +110,8 @@ def table(root,page,key,table_name,columns,xywh,title,widths=None,wrap=False):
             column,display,is_measure=value,value.replace('_',' ').capitalize(),False
         item=projection(table_name,column,is_measure);item['displayName']=display;projections.append(item)
     objects={'total':prop(totals=expression('false')),
-             'columnHeaders':prop(backColor=color(NAVY),fontColor=color(WHITE),fontSize=num(13),bold=expression('true'),wordWrap=expression('true'),columnAdjustment=label('growToFit')),
-             'values':prop(fontColorPrimary=color(INK),backColorPrimary=color(WHITE),fontColorSecondary=color(INK),backColorSecondary=color('#F2F6FA'),fontSize=num(12),wordWrap=expression('true' if wrap else 'false')),
+             'columnHeaders':prop(backColor=color(HEADER),fontColor=color(MUTED),fontFamily=label(FONT),fontSize=num(13),bold=expression('true'),wordWrap=expression('true'),columnAdjustment=label('growToFit')),
+             'values':prop(fontColorPrimary=color(INK),backColorPrimary=color(PANEL),fontColorSecondary=color(INK),backColorSecondary=color(PANEL_ALT),fontSize=num(12),wordWrap=expression('true' if wrap else 'false')),
              'grid':prop(gridVertical=expression('false'),gridHorizontal=expression('false'),rowPadding=num(4))}
     if widths:
         assert len(widths) == len(projections)
@@ -109,7 +122,9 @@ def table(root,page,key,table_name,columns,xywh,title,widths=None,wrap=False):
 
 def slicer(root,page,key,table_name,column,xywh,title):
     box(root,page,key,'slicer',xywh,{'Values':[projection(table_name,column)]},
-        {'data':prop(mode=label('Dropdown')),'selection':prop(singleSelect=expression('false'))},title)
+        {'data':prop(mode=label('Dropdown')),'selection':prop(singleSelect=expression('false')),
+         'items':prop(fontColor=color(INK),background=color(PANEL_ALT),textSize=num(16)),
+         'header':prop(show=expression('false'),fontColor=color(MUTED),background=color(PANEL),textSize=num(13))},title)
 
 
 def footer(root,page,text):
@@ -124,7 +139,7 @@ def build_pages(root):
         js(root/ident(old)/'page.json',{'$schema':SCHEMA+'item/report/definition/page/2.1.0/schema.json','name':ident(old),'displayName':name,'displayOption':'FitToPage','height':1080,'width':1920,'objects':{'background':prop(color=color(BG),transparency=num(0))}})
 
     p=PAGES[0][0]
-    text_banner(root,p,'Crypto Market Intelligence  |  Market pulse','Market returns, realized risk, liquidity and derivatives • latest available observations')
+    text_banner(root,p,'Market pulse','Returns, realized risk, liquidity and derivatives')
     takeaway(root,p,'MarketHistory','Market takeaway')
     metric(root,p,'MarketHistory','Thirty day return','Mean 30-day return | covered assets',24)
     metric(root,p,'MarketHistory','Thirty day volatility','Mean 30-day annualized volatility',496)
@@ -139,7 +154,7 @@ def build_pages(root):
     footer(root,p,'Returns use completed candles. Funding includes settled rates only. Liquidity is observed, with USD and USDT pairs shown explicitly.')
 
     p=PAGES[1][0]
-    text_banner(root,p,'API reliability benchmark  |  Every request is evidence','Availability, response time and cross-source price agreement • hourly 72-hour cloud benchmark')
+    text_banner(root,p,'API reliability benchmark','72 hourly cloud samples · response time, availability and price agreement')
     takeaway(root,p,'Checks','API takeaway')
     metric(root,p,'Checks','Request count','Total observed API requests',24)
     metric(root,p,'Checks','Passed count','Requests passed',496)
@@ -151,10 +166,10 @@ def build_pages(root):
     chart(root,p,'reliability by run','Checks','run',['Pass rate'],(24,740,696,270),'Pass rate by chronological collection run | hover for UTC time',TEAL,'lineChart')
     table(root,p,'request exceptions','Checks',['provider','kind','status','http','error'],(736,740,624,270),'Request outcomes and error evidence')
     table(root,p,'price disagreement','PriceQuality',['provider','asset',('deviation_bps','Deviation bps',False),('age_seconds','Age seconds',False)],(1376,740,520,270),'Cross-source price and freshness')
-    footer(root,p,'Formal cloud benchmark: selected hourly samples only. Provider differences reflect endpoint mix and runner restrictions; observations are not long-term uptime.')
+    footer(root,p,'Formal benchmark targets 72 observed hourly samples. Missed hours remain recorded; provider differences also reflect endpoint mix and runner restrictions.')
 
     p=PAGES[2][0]
-    text_banner(root,p,'Platforms & transaction costs  |  Compare market access','Product coverage, documented fee components, regional register matches and conversion costs')
+    text_banner(root,p,'Platforms & transaction costs','Product coverage, fees, regional registers and conversion costs')
     takeaway(root,p,'Costs','Cost takeaway')
     metric(root,p,'Providers','Research services','Services & products researched',24)
     metric(root,p,'OperatorRegister','Listed operators','Matching operator-country entries',496)
@@ -169,12 +184,12 @@ def build_pages(root):
     footer(root,p,'Published tariff components and modeled spreads are separate. Full account-level quotes require account access. Register matches describe the operator and country.')
 
     p=PAGES[3][0]
-    text_banner(root,p,'Stablecoins & DeFi  |  Stress and network activity','USDC historical depeg, finalized Ethereum transfers and observed protocol TVL changes')
+    text_banner(root,p,'Stablecoins & DeFi','USDC depeg case study, finalized transfers and protocol TVL')
     takeaway(root,p,'CaseCandles','Stablecoin takeaway')
     metric(root,p,'CaseCandles','Observed hourly low deviation','Historical USDC low deviation | bps',24)
     metric(root,p,'OnChain','transfer_count','Finalized USDC transfers | sampled window',496,aggregate=True)
     metric(root,p,'OnChain','distinct_addresses','Distinct addresses | sampled window',968,aggregate=True)
-    metric(root,p,'DeFi','Seven day TVL change','Mean 7-day TVL change (%) | covered protocols',1440)
+    metric(root,p,'DeFi','Seven day TVL change','Mean 7-day protocol TVL change (%)',1440)
     chart(root,p,'case price chart','CaseCandles','time',['Observed close deviation','Observed hourly low deviation'],(24,308,1872,350),'10–14 March 2023 | hourly USDC/USD deviation from dollar parity (bps)',BLUE,'lineChart')
     table(root,p,'case chronology','CaseChronology',['date','event'],(24,674,672,336),'Historical event chronology',widths=[110,526],wrap=True)
     table(root,p,'case blockchain windows','CaseWindows',[('end_time','Window end UTC',False),'transfers',('distinct_addresses','Addresses',False),('gross_usdc','Gross USDC',False)],(712,674,624,168),'Historical Ethereum block samples',widths=[190,88,100,212])
