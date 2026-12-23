@@ -11,8 +11,8 @@ from benchmark import TOTAL, selected_entries, slot_start
 
 ACTIVE = {'queued', 'in_progress', 'waiting', 'requested', 'pending'}
 POLL_SECONDS = 90
-HANDOFF_AFTER = 4 * 60 * 60 + 20 * 60
-EXIT_AFTER = 5 * 60 * 60
+HANDOFF_AFTER = 2 * 60 * 60 + 20 * 60
+EXIT_AFTER = 3 * 60 * 60
 
 
 def api(path, body=None):
@@ -33,8 +33,8 @@ def api(path, body=None):
 
 
 def latest_history():
-    subprocess.run(['git', 'fetch', '--quiet', '--depth=1', 'origin', 'main'], check=True)
-    return json.loads(subprocess.check_output(['git', 'show', 'FETCH_HEAD:data/history.json']))
+    subprocess.run(['git', 'fetch', '--quiet', '--depth=1', 'origin', 'main'], check=True, timeout=45)
+    return json.loads(subprocess.check_output(['git', 'show', 'FETCH_HEAD:data/history.json'], timeout=30))
 
 
 def collection_running():
